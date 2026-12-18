@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Languages of Europe (WIP)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="map"></div>
+<div id="bar">
+ <div><button id="lv" aria-label="Map level">Level</button><div class="grp" id="hz" role="group" aria-label="Horizon"></div><button id="tg">Language tree</button>
+  <div class="row"><div class="wcol"><button id="wd">Words</button><button id="rs" hidden>Reset map</button></div><div class="wcol"><button id="cl">Distance</button><button id="rs2" hidden>Reset map</button></div></div></div>
+ <div class="rcol"><div class="row"> <button id="mp" class="ic" aria-label="Map type" title="Street / satellite"></button><button id="th" class="ic" aria-label="Switch colour mode"></button></div><button id="vt">Vote</button><button id="sb">Submit</button></div>
+</div>
+<aside id="box"></aside><div id="hleg" hidden><span>0</span><i></i><span>1</span></div>
+<aside id="about" role="dialog" aria-label="About this project"><button id="ax" aria-label="Close">×</button><p><b>Beta version.</b></p><p class="mail">For questions, reports, correcting mistakes, contribution, sources or anything else, please write to <a class="nw" href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a>.</p><p>For information outside Europe, see <a href="https://languagemap.net/" target="_blank" rel="noopener">languagemap.net</a>.</p></aside>
+<section id="tree" class="pnl" aria-label="Language tree"><header><input id="tq" type="search" placeholder="Search the language tree"><div id="tnav"><button id="tup" aria-label="Previous match" title="Previous match"><i class="tri up"></i></button><button id="tdn" aria-label="Next match" title="Next match"><i class="tri dn"></i></button></div><span id="tcnt" class="cnt" aria-live="polite">0/0</span><div id="tec"><button id="te" title="Open every branch">Expand all</button><button id="tf" title="Close every branch">Collapse all</button></div><button id="tx">Close</button></header><div id="tw"><div id="tc"></div></div></section>
+<section id="words" class="pnl" aria-label="Words"><header><b>Words</b><span class="mu" id="wh">The map behind this page shows the selected word.</span><button id="wx">Close</button></header>
+ <div id="wb"><div id="wleft"><input id="wq" type="search" placeholder="Search words" aria-label="Search words"><nav id="wsec" aria-label="Sections"></nav></div><div id="wmain"><div id="wsel"><select id="wsl" aria-label="Word"></select></div><div id="wcols"><div id="wcl"></div><div id="wet"></div></div></div></div></section>
+<section id="cpanel" class="pnl" aria-label="Distance"><header><div class="grp" id="cm"><button data-m="i">Individual</button><button data-m="c">Common words</button><button data-m="a">Wheel (UPGMA)</button><button data-m="p">Pie Chart</button><button data-m="h">Heat map</button></div><span class="mu" id="chint"></span><button id="cdlg" hidden>Show dialects</button><button id="cexp" hidden>How it’s calculated</button><button id="cx">Close</button></header><div id="cbody"></div><div id="cexpl" hidden></div></section>
+<section id="vpanel" class="pnl" aria-label="Vote"><header><b>Vote</b><span class="mu" id="vhint">Vote for the languages and words you want added next.</span><button id="vx">Close</button></header>
+ <div id="vbody">
+  <div class="vcol" id="vin"><h3>Language, branch, family or dialect</h3><div class="combo"><input id="vls" type="search" placeholder="Type to search…" autocomplete="off" aria-label="Language to vote for"><ul class="vsug" id="vlsl" hidden></ul></div><button id="vsl">Submit</button><p class="mu vmsg" id="vml"></p>
+   <h3>Word</h3><div class="combo"><input id="vws" type="search" placeholder="Type to search…" autocomplete="off" aria-label="Word to vote for"><ul class="vsug" id="vwsl" hidden></ul></div><button id="vsw">Submit</button><p class="mu vmsg" id="vmw"></p><p class="mu vnote">Can’t find a word you’d like to see here? Write to me at <a href="mailto:aaaaaaasssssss@protonmail.com">aaaaaaasssssss@protonmail.com</a> and I’ll add it to the voting section.</p></div>
+  <div class="vcol"><h3>Latest language votes</h3><ol class="vlist" id="vrl"></ol></div>
+  <div class="vcol"><h3>Latest word votes</h3><ol class="vlist" id="vrw"></ol></div>
+  <div class="vcol"><h3>Top wanted languages <button class="sortb" id="vol" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtl"></ul></div>
+  <div class="vcol"><h3>Top wanted words <button class="sortb" id="vow" aria-label="Sort order" title="Descending / ascending"><i class="tri dn"></i></button></h3><ul class="vlist" id="vtw"></ul></div>
+ </div></section>
+<section id="spanel" class="pnl" aria-label="Submit"><header><b>Submit</b><span class="mu">Send me a word, a language, a correction, sources, anything.</span><button id="sx">Close</button></header>
+ <div id="sbody"><label for="snick">Nickname (optional)</label><input id="snick" type="text" maxlength="40" autocomplete="off" placeholder="Leave empty to stay anonymous"><p class="mu vmsg">Nicknames are added to a contributor list. Leave it empty if you don’t want to be listed.</p>
+  <label for="smsg">Your submission</label><textarea id="smsg" rows="9" maxlength="5000" placeholder="Write whatever you like. Words, forms, dialects, links to sources…"></textarea>
+  <input id="shp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+  <div class="srow"><button id="ssend">Send</button><a id="smail" href="#" class="mu">Or open it in your email app</a></div><p class="mu vmsg" id="sres"></p></div></section>
+<script src="data/vote-config.js"></script><script src="data/europe-definition.js"></script><script src="data/native.js"></script>
+<script src="data/tree.js"></script><script src="data/areas.js"></script><script src="data/base.js"></script><script src="data/words.js"></script><script src="data/worddata.js"></script><script src="data/worddata2.js"></script><script src="data/worddata3.js"></script><script src="data/edits.js"></script><script src="data/edits2.js"></script><script src="data/edits3.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="js/polygon-clipping.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

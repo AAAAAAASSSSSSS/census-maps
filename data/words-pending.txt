@@ -1,0 +1,72 @@
+# PENDING: rows from words.txt that were NOT added to the map, with the reason, plus a ready-to-use line for each.
+# The importer ignores every line that starts with "#". To add one, copy the line into data/words-input.txt, remove the leading "# ",
+# fix the node id if it says ???, then run: python3 tools/bundle.py
+#
+# ---- A. No matching dialect node exists yet (a node with a polygon has to be added first, see server/README.txt) ----
+# Kashubian "Old Kashubian (OKash.)" bulva: Old Kashubian is a historical stage, not a dialect area; there is no node for it.
+# vegetables/potato | ??? | bulva | Polish:bulwa |  | 1 | https://www.academia.edu/115127265/Historical_Phonology_of_the_Polabo-Kashubian_Language_Continuum_within_the_Borders_of_the_Former_Province_of_Pomerania_2024_ | Academia.edu paper (Polabo-Kashubian historical phonology): bulva (Old Kashubian), historical form; origin not stated in the source | {"ne":1}
+#
+# Scottish Gaelic honey "mel": the source says mel is used in Applecross, East Inverness, West Ross and Sutherland (its quote also lists Perth,
+# which is not in your table). The tree only has West Sutherland Gaelic (gael-ws), East Sutherlandshire (east2323, extinct) and Perthshire Gaelic (gael-per);
+# Applecross, East Inverness and West Ross have no node. mel is a variant of mil (Old Irish mil).
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://s3-eu-west-1.amazonaws.com/lg-litirbheag/litirbheag0628.pdf | Litir Bheag: mel (Applecross Gaelic), a regional form of mil | 
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (East Inverness), a regional form of mil | 
+# food/honey | ??? | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (West Ross), a regional form of mil | 
+# food/honey | gael-ws | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (Sutherland), a regional form of mil; only West Sutherland has a node, so check before using | 
+# food/honey | gael-per | mel | Proto-Indo-European:*mélit | Proto-Celtic:*meli > Old Irish:mil | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: mel (Perth), a regional form of mil; Perth is named in the same source quote but was not in your table |
+#
+# ---- B. Not a different word form (pronunciation only) ----
+# Scottish Gaelic potato "Lewis" and "Argyll": the form is buntàta, identical to the standard form; the source note is only an IPA pronunciation.
+# (Same standard you applied yourself in the Irish honey "NONE FOUND" row: pronunciation labels are not alternative word forms.)
+# Nodes exist (gael-lew, gael-arg), so these can be added in one minute if you want the dialect shown anyway.
+# vegetables/potato | gael-lew | buntàta | Taíno:batata | Spanish:patata! > English:potato! | 1 | https://en.wiktionary.org/wiki/bunt%C3%A0ta | Wiktionary: buntàta (Lewis Gaelic), pronunciation note only; same spelling as the standard form |
+# vegetables/potato | gael-arg | buntàta | Taíno:batata | Spanish:patata! > English:potato! | 1 | https://en.wiktionary.org/wiki/bunt%C3%A0ta | Wiktionary: buntàta (Argyll Gaelic), pronunciation note only; same spelling as the standard form |
+#
+# ---- C. Inflected or mutated forms, not the dictionary word ----
+# Scottish Gaelic "to love", Arran: gràgai' = will love, gràgachag = loving, ghràgachag = was loved (parts of the verb gràdhaich pronounced with à as è).
+# They are future / participle / passive forms, not the word for "to love". Node gael-arr (Arran Gaelic) exists.
+# life/to-love | gael-arr | gràgai’ | Old Irish:grád | Middle Irish:grádaigidir | 0 | https://en.wikisource.org/wiki/Scottish_Gaelic_Dialects | Wikisource, Scottish Gaelic Dialects: gràgai’ (Arran Gaelic), the future "will love" of gràdhaich as pronounced on Arran |
+# Manx English (Anglo-Manx) "love" ghraih: the lenited (mutated) form of graih, the same word as the graih entry that was added.
+# life/love | manx1244 | ghraih | Old Irish:grád | Manx:graih | 1 | https://asmanxasthehills.com/anglo-manx-dialect2/ | As Manx as the Hills: ghraih (Manx English), the mutated form of graih |
+#
+# ---- D. Already in the project (8 standard rows), left out to avoid duplicates ----
+# Welsh honey mêl, Welsh love cariad, Scottish Gaelic honey mil, Scottish Gaelic love gràdh, Irish honey mil, Irish love grá, Manx honey mill, Manx love graih
+# Note: existing Welsh cariad sits in the Proto-Indo-European *keh₂- cluster; your row gives root Middle Welsh caryat only, which would have split it off.
+#
+# ================= batch 2 (words_1.txt): rows NOT added =================
+# ---- Pronunciation only, same spelling as the standard entry ----
+# Tsakonian wolf, Southern: λιούκο (ʎuko). The source quote is about a sound change (initial consonant lost in Southern, kept in Northern), not a different word. Node sout2607 exists.
+# animals/wolf | sout2607 | λιούκο (ʎuko) | Proto-Indo-European:*wĺ̥kʷos | Ancient Greek:λύκος (lýkos) | 0 | https://digilib.phil.muni.cz/sites/default/files/pdf/134638.pdf | Tsakonian study PDF: λιούκο (Southern Tsakonian), pronunciation difference only |
+# Tsakonian water, Southern: ύο (/ˈio/). Same spelling as the standard ύο; the source gives both Northern and Southern as ʹio.
+# drinks/water | sout2607 | ύο (ýo) | Proto-Indo-European:*wódr̥ | Ancient Greek:ὕδωρ (húdōr) | 0 | https://starlingdb.org/new100/grk.pdf | Starling Tsakonian wordlist: ύο (Southern Tsakonian), pronunciation only |
+# Western Mari honey "Hill Mari" мӱ: Hill Mari is another name for Western Mari, so this is the same word and language as the added мӱ.
+# Western Mari potato, right-bank Hill Mari тури: same word as the added тури. The quote also names роколма ('earth apple'), the word it replaces; роколма was not in your table.
+# ---- Not a Tsakonian form ----
+# Tsakonian to love αγαπώ (agapό): the source itself says this is the Modern Greek citation form and not established as Tsakonian. Only the attested Tsakonian participle ayapo was added.
+# ---- Contradiction in the source ----
+# Tsakonian wine: your dialect table says no Northern/Southern form was found, but the κρασί row's note gives Northern /kraˈʃi/ and Southern /kraˈsi/. No written form is given, so nothing was added.
+#
+# ================= batch 3 (words.txt: tomato + carrot): rows NOT added =================
+# Northern Silesian carrot: only the instrumental plural markwiōma is in the source, and the tree has no Northern Silesian node. The dictionary form markew is already added at Silesian.
+# Aromanian carrot haviici (Turkish havuç) and cuchino-yúli were added as separate clusters; only caróta is clustered with the Greek carota family.
+#
+# ================= batch 4 (words.txt: meat + cheese): rows NOT added =================
+# ---- Pronunciation only, same word as the standard entry ----
+# Besermyan meat sil': the source quote is about a vowel change (i instead of the expected ɨ), and literary Udmurt сӥль is already romanised siľ, so this is the same word. Node bese1243 exists.
+# food/meat | bese1243 | sil' | - |  | 0 | https://cheloveknauka.com/osobennosti-yazyka-balezinskih-i-yukamenskih-besermyan | Besermyan dialect study: sil' (Besermyan), vowel difference only | {"ne":1}
+# Upper Chuvash meat аш (aš): Upper = Viryal, but аш is the standard Chuvash form already added, and Wiktionary gives ӳт (added) as the Viryal word. The two sources disagree.
+# Campidanese carri and Cagliaritano casu: identical to the Campidanese standard rows already added (Cagliaritano has no node of its own).
+# Western Mari meat "Hill" оля: Hill Mari is another name for Western Mari, so this is the same row as the added оля. (The tree still has a Kozymodemyan/Hill Mari node, kozy1238, if you want it shown there.)
+# ---- Inflected forms, not the dictionary word ----
+# Scottish Gaelic meat feòladh (Southern Hebridean, Skye): the source calls it an alternative genitive singular of feòil. Nodes gael-sh and gael-sky exist.
+# food/meat | gael-sh | feòladh | Old Irish:féoil |  | 0 | https://en.wiktionary.org/wiki/fe%C3%B2il | Wiktionary: feòladh (Southern Hebridean), alternative genitive singular of feòil |
+# food/meat | gael-sky | feòladh | Old Irish:féoil |  | 0 | https://en.wiktionary.org/wiki/fe%C3%B2il | Wiktionary: feòladh (Skye), alternative genitive singular of feòil |
+# Northern Silesian meat miynsōma and cheese kyjzōma: instrumental plurals of miynso and kyjza; sl-n is a grouping node, not a dialect node.
+# ---- Not usable as given ----
+# Polish cheese syr (Kraków dialect): the row is cut off mid-quote and the quote is about ę pronounced as i, which says nothing about cheese. Node pl-lp-kra exists; needs a proper source.
+# Eastern Mari "dialect" rows from Glosbe: "Eastern Mari" is only Glosbe's name for the language, not a dialect, and the meat list (йӧр, кага, пизе, пызе, цици, шылан, шыллык, яр) looks wrong. As far as I know йӧр is rain, кага is child, цици is breast and пизе/пызе is nest. Only шыл was kept (from the dictionary row). Eastern cheese сыр is the same as the standard row.
+# Aromanian meat cară: documented, but the source says it is shared with Grabovean and not tied to Fãrsherot, Grãmostean or Pindean. Aromanian cheese has no dialect form.
+# Apulian-Calabrian Greek cheese: file says tirì is not verified and nothing else was found, so no row.
+# Cypriot Arabic cheese: nothing generic found; xallúm is halloumi only.
+# ---- Missing from the file ----
+# Tundra Nenets meat and Romano-Greek meat were not in the file (only cheese was given for both).
