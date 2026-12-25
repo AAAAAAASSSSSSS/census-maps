@@ -17,7 +17,7 @@ def union(plist, uniq, fill_m2=92000.0):
     left = collections.defaultdict(list)
     for (a, b), n in E.items():
         back = E.get((b, a), 0)
-        if n > back: left[a] += [b] * (n - back)
+        if n > back: left[a].append(b)                                          # an identical shape listed twice (a rock claimed by two municipalities) counts once
     rings = []
     while left:
         a0 = next(iter(left)); ring = [a0]; cur = a0; prev = None
@@ -46,7 +46,29 @@ def union(plist, uniq, fill_m2=92000.0):
     return polys
 
 # ------------------------------------------------------------------ TopoJSON writer (shared borders become shared arcs, like topojson-server)
-def topology(feature_polys, props, bbox, LL, n=100000):
+
+def _dp(a, tol):
+    """Douglas-Peucker on an (N,2) array; returns the indices to keep."""
+    keep = np.zeros(len(a), bool); keep[0] = keep[-1] = True; st = [(0, len(a) - 1)]
+    while st:
+        i, j = st.pop()
+        if j <= i + 1: continue
+        p, q = a[i], a[j]; d = q - p; L = np.hypot(*d); seg = a[i + 1:j]
+        dist = np.hypot(*(seg - p).T) if L == 0 else np.abs(d[0] * (seg[:, 1] - p[1]) - d[1] * (seg[:, 0] - p[0])) / L
+        k = int(np.argmax(dist))
+        if dist[k] > tol: keep[i + 1 + k] = True; st += [(i, i + 1 + k), (i + 1 + k, j)]
+    return np.where(keep)[0]
+def simplify_arc(pts, tol):
+    a = np.array(pts, float)
+    if len(a) <= 3: return pts
+    if tuple(pts[0]) == tuple(pts[-1]):                                  # closed ring made of one arc: split at the farthest point
+        k = int(np.argmax(np.hypot(*(a - a[0]).T)))
+        i1 = _dp(a[:k + 1], tol); i2 = _dp(a[k:], tol) + k
+        idx = np.unique(np.r_[i1, i2])
+        return pts if len(idx) < 4 else [pts[i] for i in idx]
+    return [pts[i] for i in _dp(a, tol)]
+
+def topology(feature_polys, props, bbox, LL, n=100000, tol=0):
     """feature_polys: per feature, a list of polygons; polygon = list of rings of vertex ids"""
     x0, y0, x1, y1 = bbox; kx, ky = (n - 1) / (x1 - x0), (n - 1) / (y1 - y0)
     Q = np.c_[np.round((LL[:, 0] - x0) * kx), np.round((LL[:, 1] - y0) * ky)].astype(np.int64)
@@ -89,12 +111,23 @@ def topology(feature_polys, props, bbox, LL, n=100000):
                 elif bw in key2i: refs.append(~key2i[bw])
                 else: key2i[fw] = len(arcs); arcs.append(list(pc)); refs.append(len(arcs) - 1)
         ref[rid] = refs
+    if tol: arcs = [simplify_arc(a, tol) for a in arcs]
+    def npts(refs):                                                         # number of positions of a ring made of arcs
+        return 1 + sum(len(arcs[i if i >= 0 else ~i]) - 1 for i in refs)
+    def area2(refs):                                                        # twice the signed area in grid units (to spot flat rings)
+        pts = []
+        for i in refs:
+            a = arcs[i] if i >= 0 else arcs[~i][::-1]; pts += a if not pts else a[1:]
+        pts = np.array(pts, float); return abs(np.dot(pts[:, 0], np.roll(pts[:, 1], -1)) - np.dot(pts[:, 1], np.roll(pts[:, 0], -1)))
     geoms = []
     for fi, polys in enumerate(feature_polys):
         pl = []
         for pi, poly in enumerate(polys):
             rs = [ref[(fi, pi, ri)] for ri in range(len(poly)) if ref[(fi, pi, ri)] is not None]
-            if rs and ref[(fi, pi, 0)] is not None: pl.append(rs)
+            if not rs or ref[(fi, pi, 0)] is None: continue
+            ok = lambda r: npts(r) >= 4 and area2(r) > 0                    # rings squeezed flat by the simplification (tiny islets, slivers) are dropped
+            if not ok(rs[0]): continue
+            pl.append([rs[0]] + [r for r in rs[1:] if ok(r)])
         geoms.append({'type': 'Polygon' if len(pl) == 1 else 'MultiPolygon', 'arcs': pl[0] if len(pl) == 1 else pl, 'properties': props[fi]})
     enc = []
     for a in arcs:
