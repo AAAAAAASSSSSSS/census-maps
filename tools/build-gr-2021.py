@@ -150,4 +150,5 @@ W('municipalities.json', topology(mgeo, mprops, bbox, LL, tol=TOL))
 W('regional-units.json', topology(rgeo, rprops, bbox, LL, tol=TOL_UP))
 W('peripheries.json', topology(pgeo, pprops, bbox, LL, tol=TOL_UP))
 W('country.json', topology(cgeo, cprops, bbox, LL, tol=TOL_UP))
+import runpy; runpy.run_path(os.path.join(HERE, 'fix_athos.py'))     # detailed Mount Athos, Aristotelis cut to it
 print(len(mprops), 'municipality shapes;', sum(x['p'] for x in mprops), 'people in municipalities;', country_p, 'in the country')

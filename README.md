@@ -28,6 +28,8 @@ tools/
   build-md-2024.py         Moldova: census tables + shapes -> GeoJSON for pack.js
   build-bg-2021.py         Bulgaria: NSI tables + shapes -> GeoJSON for pack.js (also checks the romanisation of the names)
   build-al-2023.py         Albania: INSTAT tables + shapes -> GeoJSON for pack.js (shapes are matched to the 373 admin units here)
+  build-lite.py          makes the light version of every data file
+  fix_athos.py           puts the detailed Mount Athos (athos.geojson) into the Greece files and cuts Aristotelis to it
   build-mk-2021.py         North Macedonia: MakStat tables + settlement polygons -> GeoJSON for pack.js
 ```
 
@@ -52,6 +54,11 @@ Every dataset file is TopoJSON with one object named `u`. Each area has only the
 In `registry.json` a dataset may have `subs`, the title of its breakdown table in the "Select area" card (default "Towns and villages").
 
 A census is only shown in a language that has its category names and info text in `meta.json` (otherwise a notice offers another country); `nb`/`jb` names fall back to `n`/`j`.
+
+## Light maps
+Every dataset also has `<name>.lite.json`: same figures, borders simplified to about 250 m (areas), 350 m (regions) or 500 m (country), separate pieces under 0.5 km2 left out.
+The page uses them on touch devices, on devices reporting 4 GB of memory or less, and after a full map crashed the page; the "Detail" buttons override this.
+**After any change to the shapes run `python3 tools/build-lite.py`.**
 
 ## Shapes
 All shapes are the geoBoundaries files at full detail, **not simplified**. `tools/rebuild-shapes.py` keeps the names and numbers of every data file and replaces only the geometry; pack.js quantizes the coordinates to a 100,000 x 100,000 grid over the country (about 5-10 m), finer than the map can show.
