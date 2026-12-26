@@ -39,6 +39,32 @@
     "Непосочена",
     "Неизвестна",
     "Данни от административни източници"
+   ],
+   "mk": [
+    "Македонци",
+    "Албанци",
+    "Турци",
+    "Роми",
+    "Власи",
+    "Срби",
+    "Бошњаци",
+    "Друга етничка припадност",
+    "Неизјаснети",
+    "Непознато",
+    "Податоци од административни извори"
+   ],
+   "sq": [
+    "Maqedonas",
+    "Shqiptarë",
+    "Turq",
+    "Romë",
+    "Vllehë",
+    "Serbë",
+    "Boshnjakë",
+    "Përkatësi tjetër etnike",
+    "E padeklaruar",
+    "E panjohur",
+    "Të dhëna nga burime administrative"
    ]
   },
   "rel": {
@@ -86,6 +112,36 @@
     "Непосочено",
     "Неизвестно",
     "Данни от административни източници"
+   ],
+   "mk": [
+    "Православни",
+    "Муслимани",
+    "Католици",
+    "Христијани (без наведена деноминација)",
+    "Протестанти",
+    "Евангелисти",
+    "Евангелско-методистичка",
+    "Јеховини сведоци",
+    "Атеисти (неверници)",
+    "Друга вероисповед",
+    "Неизјаснети",
+    "Непознато",
+    "Податоци од административни извори"
+   ],
+   "sq": [
+    "Ortodokse",
+    "Muslimane",
+    "Katolike",
+    "E krishterë (rryma e papërcaktuar)",
+    "Protestante",
+    "Ungjillore",
+    "Ungjillore metodiste",
+    "Dëshmitarët e Jehovait",
+    "Ateist (jobesimtar)",
+    "Fe tjetër",
+    "E padeklaruar",
+    "E panjohur",
+    "Të dhëna nga burime administrative"
    ]
   }
  },
@@ -131,11 +187,15 @@
  "info": {
   "en": "These maps were created using data from the 2021 census of North Macedonia, available in <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">MakStat, the database of the State Statistical Office (makstat.stat.gov.mk)</a>.<br>Religion is available only for the municipalities and the country.<br>For 132,260 residents the data were taken from administrative sources and there is no ethnicity or religion for them. The statistics office notes that the religion data cover only the categories with more than 500 people in the country.",
   "ro": "Aceste hărți au fost create folosind datele recensământului din Macedonia de Nord din 2021, disponibile în <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">MakStat, baza de date a Oficiului de Stat pentru Statistică (makstat.stat.gov.mk)</a>.<br>Datele despre religie sunt disponibile doar pentru comune și pentru întreaga țară.<br>Pentru 132.260 de rezidenți, datele au fost preluate din surse administrative și nu includ etnia sau religia. Oficiul de statistică precizează că datele despre religie cuprind doar categoriile cu peste 500 de persoane în toată țara.",
-  "bg": "Тези карти са създадени с данни от преброяването на населението в Северна Македония през 2021 г., достъпни в <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">MakStat, базата данни на Държавната статистическа служба (makstat.stat.gov.mk)</a>.<br>Данните за вероизповеданието са достъпни само за общините и за страната като цяло.<br>За 132 260 жители данните са взети от административни източници и за тях няма информация за етническа принадлежност и вероизповедание. Статистическата служба отбелязва, че данните за вероизповеданието обхващат само категориите с над 500 души в страната."
+  "bg": "Тези карти са създадени с данни от преброяването на населението в Северна Македония през 2021 г., достъпни в <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">MakStat, базата данни на Държавната статистическа служба (makstat.stat.gov.mk)</a>.<br>Данните за вероизповеданието са достъпни само за общините и за страната като цяло.<br>За 132 260 жители данните са взети от административни източници и за тях няма информация за етническа принадлежност и вероизповедание. Статистическата служба отбелязва, че данните за вероизповеданието обхващат само категориите с над 500 души в страната.",
+  "mk": "Овие карти се изработени со податоци од Пописот 2021 на Северна Македонија, достапни во <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">МакСтат, базата на Државниот завод за статистика (makstat.stat.gov.mk)</a>.<br>Податоците за вероисповед се достапни само за општините и за државата.<br>За 132.260 жители податоците се преземени од административни извори и за нив нема етничка припадност ни вероисповед. Заводот за статистика наведува дека податоците за вероисповед ги опфаќаат само категориите со повеќе од 500 лица во државата.",
+  "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi i vitit 2021 i Maqedonisë së Veriut, të disponueshme në <a href=\"https://makstat.stat.gov.mk/PXWeb/pxweb/mk/MakStat/\" target=\"_blank\" rel=\"noopener noreferrer\">MakStat, bazën e të dhënave të Entit Shtetëror të Statistikave (makstat.stat.gov.mk)</a>.<br>Të dhënat për fenë disponohen vetëm për komunat dhe për shtetin.<br>Për 132.260 banorë të dhënat janë marrë nga burime administrative dhe për ta nuk ka përkatësi etnike as fe. Zyra e statistikave shënon se të dhënat për fenë përfshijnë vetëm kategoritë me më shumë se 500 persona në shtet."
  },
  "ethNote": {
   "en": "People whose data were taken from administrative sources (7.2% of residents) have no ethnicity. They are included in the shares, so the shares of the named groups are lower than they would be among the people with data.",
   "ro": "Persoanele ale căror date au fost preluate din surse administrative (7,2% din rezidenți) nu au etnie înregistrată. Ele sunt incluse în procente, astfel încât procentele grupurilor numite sunt mai mici decât ar fi în rândul persoanelor cu date.",
-  "bg": "За хората, чиито данни са взети от административни източници (7,2% от жителите), няма етническа принадлежност. Те са включени в дяловете, затова дяловете на посочените групи са по-ниски, отколкото биха били сред хората с данни."
+  "bg": "За хората, чиито данни са взети от административни източници (7,2% от жителите), няма етническа принадлежност. Те са включени в дяловете, затова дяловете на посочените групи са по-ниски, отколкото биха били сред хората с данни.",
+  "mk": "Лицата чии податоци се преземени од административни извори (7,2% од жителите) немаат етничка припадност. Тие се вклучени во уделите, па уделите на именуваните групи се пониски отколку меѓу лицата со податоци.",
+  "sq": "Personat të dhënat e të cilëve janë marrë nga burime administrative (7,2% e banorëve) nuk kanë përkatësi etnike. Ata përfshihen në pjesët, prandaj pjesët e grupeve të emërtuara janë më të ulëta se ndër personat me të dhëna."
  }
 }
