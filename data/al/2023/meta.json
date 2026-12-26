@@ -51,6 +51,40 @@
     "Без етническа принадлежност",
     "Предпочита да не отговори",
     "Няма данни"
+   ],
+   "mk": [
+    "Албанци",
+    "Грци",
+    "Македонци",
+    "Црногорци",
+    "Власи",
+    "Роми",
+    "Египќани",
+    "Бошњаци",
+    "Срби",
+    "Бугари",
+    "Мешана етничка припадност",
+    "Друга етничка припадност",
+    "Без етничка припадност",
+    "Претпочита да не одговори",
+    "Не е достапно"
+   ],
+   "sq": [
+    "Shqiptarë",
+    "Grekë",
+    "Maqedonas",
+    "Malazezë",
+    "Arumunë",
+    "Romë",
+    "Egjiptianë",
+    "Boshnjakë",
+    "Serbë",
+    "Bullgarë",
+    "Përkatësi etnike e përzier",
+    "Përkatësi tjetër etnike",
+    "Pa përkatësi etnike",
+    "Preferon të mos përgjigjet",
+    "Nuk disponohet"
    ]
   },
   "rel": {
@@ -89,6 +123,30 @@
     "Друго вероизповедание",
     "Предпочита да не отговори",
     "Няма данни"
+   ],
+   "mk": [
+    "Муслиманска",
+    "Муслиманска - бекташи",
+    "Католичка",
+    "Православна",
+    "Евангелска (протестантска)",
+    "Верници (без наведена деноминација)",
+    "Атеист",
+    "Друга вероисповед",
+    "Претпочита да не одговори",
+    "Не е достапно"
+   ],
+   "sq": [
+    "Myslimane",
+    "Myslimane - bektashiane",
+    "Katolike",
+    "Ortodokse",
+    "Ungjillore (protestante)",
+    "Besimtarë (pa përcaktuar besimin)",
+    "Ateist",
+    "Fe tjetër",
+    "Preferon të mos përgjigjet",
+    "Nuk disponohet"
    ]
   }
  },
@@ -129,11 +187,15 @@
  "info": {
   "en": "These maps were created using data from the 2023 Albanian census, available in <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">the statistical database of the Institute of Statistics (INSTAT) (databaza.instat.gov.al)</a>.<br>Ethnicity and religion were published only for counties and the country.<br>Answering the ethnicity and religion questions was voluntary. “Prefer not to answer” and “Not available” are included in the shares and are not counted when the majority is chosen.",
   "ro": "Aceste hărți au fost create folosind datele recensământului din Albania din 2023, disponibile în <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">baza de date statistice a Institutului de Statistică (INSTAT) (databaza.instat.gov.al)</a>.<br>Datele despre etnie și religie au fost publicate doar pentru județe și pentru întreaga țară.<br>Răspunsul la întrebările despre etnie și religie a fost voluntar. „Preferă să nu răspundă” și „Indisponibil” sunt incluse în procente și nu sunt luate în calcul la stabilirea majorității.",
-  "bg": "Тези карти са създадени с данни от преброяването на населението в Албания през 2023 г., достъпни в <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">статистическата база данни на Института по статистика (INSTAT) (databaza.instat.gov.al)</a>.<br>Данните за етническата принадлежност и вероизповеданието са публикувани само за областите и за страната като цяло.<br>Отговорът на въпросите за етническата принадлежност и вероизповеданието е бил доброволен. „Предпочита да не отговори“ и „Няма данни“ са включени в дяловете и не се броят при определяне на мнозинството."
+  "bg": "Тези карти са създадени с данни от преброяването на населението в Албания през 2023 г., достъпни в <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">статистическата база данни на Института по статистика (INSTAT) (databaza.instat.gov.al)</a>.<br>Данните за етническата принадлежност и вероизповеданието са публикувани само за областите и за страната като цяло.<br>Отговорът на въпросите за етническата принадлежност и вероизповеданието е бил доброволен. „Предпочита да не отговори“ и „Няма данни“ са включени в дяловете и не се броят при определяне на мнозинството.",
+  "mk": "Овие карти се изработени со податоци од албанскиот попис од 2023 година, достапни во <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">статистичката база на Институтот за статистика (INSTAT) (databaza.instat.gov.al)</a>.<br>Податоците за етничка припадност и вероисповед се објавени само за областите и за државата.<br>Одговарањето на прашањата за етничка припадност и вероисповед било доброволно. „Претпочита да не одговори“ и „Не е достапно“ се вклучени во уделите и не се бројат при определување на мнозинството.",
+  "sq": "Këto harta janë krijuar me të dhëna nga Censi 2023 i Shqipërisë, të disponueshme në <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">bazën e të dhënave statistikore të Institutit të Statistikave (INSTAT) (databaza.instat.gov.al)</a>.<br>Përkatësia etnike dhe feja janë publikuar vetëm për qarqet dhe për shtetin.<br>Përgjigjja për pyetjet mbi përkatësinë etnike dhe fenë ishte vullnetare. “Preferon të mos përgjigjet” dhe “Nuk disponohet” përfshihen në pjesët dhe nuk llogariten kur përcaktohet shumica."
  },
  "ethNote": {
   "en": "Ethnicity is published only for counties. “Not available” (5.6% of residents, 26% in Berat county) and “Prefer not to answer” are included in the shares, so the shares of the named groups are lower than they would be among the people who answered.",
   "ro": "Etnia este publicată doar pentru județe. „Indisponibil” (5,6% din rezidenți, 26% în județul Berat) și „Preferă să nu răspundă” sunt incluse în procente, astfel încât procentele grupurilor numite sunt mai mici decât ar fi în rândul celor care au răspuns.",
-  "bg": "Етническата принадлежност е публикувана само за областите. „Няма данни“ (5,6% от жителите, 26% в област Берат) и „Предпочита да не отговори“ са включени в дяловете, затова дяловете на посочените групи са по-ниски, отколкото биха били сред отговорилите."
+  "bg": "Етническата принадлежност е публикувана само за областите. „Няма данни“ (5,6% от жителите, 26% в област Берат) и „Предпочита да не отговори“ са включени в дяловете, затова дяловете на посочените групи са по-ниски, отколкото биха били сред отговорилите.",
+  "mk": "Етничката припадност е објавена само за областите. „Не е достапно“ (5,6% од жителите, 26% во областа Берат) и „Претпочита да не одговори“ се вклучени во уделите, па уделите на именуваните групи се пониски отколку меѓу лицата што одговориле.",
+  "sq": "Përkatësia etnike është publikuar vetëm për qarqet. “Nuk disponohet” (5,6% e banorëve, 26% në qarkun Berat) dhe “Preferon të mos përgjigjet” përfshihen në pjesët, prandaj pjesët e grupeve të emërtuara janë më të ulëta se ndër personat që u përgjigjën."
  }
 }
