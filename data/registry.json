@@ -176,7 +176,8 @@
    "id": "hu",
    "name": {
     "en": "Hungary",
-    "bg": "Унгария"
+    "bg": "Унгария",
+    "ro": "Ungaria"
    },
    "view": {
     "longitude": 19.5,
@@ -189,7 +190,8 @@
      "id": "2022",
      "label": {
       "en": "2022 census",
-      "bg": "Преброяване 2022"
+      "bg": "Преброяване 2022",
+      "ro": "Recensământ 2022"
      },
      "datasets": [
       {
@@ -198,7 +200,8 @@
        "file": "settlements.json",
        "label": {
         "en": "Municipalities",
-        "bg": "Населени места"
+        "bg": "Населени места",
+        "ro": "Localități"
        }
       },
       {
@@ -207,11 +210,13 @@
        "file": "districts.json",
        "label": {
         "en": "Districts",
-        "bg": "Райони"
+        "bg": "Райони",
+        "ro": "Districte"
        },
        "subs": {
         "en": "Settlements",
-        "bg": "Населени места"
+        "bg": "Населени места",
+        "ro": "Localități"
        }
       },
       {
@@ -220,11 +225,13 @@
        "file": "counties.json",
        "label": {
         "en": "Counties",
-        "bg": "Области"
+        "bg": "Области",
+        "ro": "Județe"
        },
        "subs": {
         "en": "Districts",
-        "bg": "Райони"
+        "bg": "Райони",
+        "ro": "Districte"
        }
       },
       {
@@ -233,11 +240,13 @@
        "file": "country.json",
        "label": {
         "en": "Country",
-        "bg": "Страна"
+        "bg": "Страна",
+        "ro": "Țară"
        },
        "subs": {
         "en": "Counties",
-        "bg": "Области"
+        "bg": "Области",
+        "ro": "Județe"
        }
       }
      ]
@@ -247,7 +256,9 @@
   {
    "id": "al",
    "name": {
-    "en": "Albania"
+    "en": "Albania",
+    "ro": "Albania",
+    "bg": "Албания"
    },
    "view": {
     "longitude": 20.1,
@@ -259,7 +270,9 @@
     {
      "id": "2023",
      "label": {
-      "en": "2023 census"
+      "en": "2023 census",
+      "ro": "Recensământ 2023",
+      "bg": "Преброяване 2023"
      },
      "datasets": [
       {
@@ -267,7 +280,9 @@
        "role": "unit",
        "file": "units.json",
        "label": {
-        "en": "Administrative units"
+        "en": "Administrative units",
+        "ro": "Unități administrative",
+        "bg": "Административни единици"
        }
       },
       {
@@ -275,10 +290,14 @@
        "role": "unit",
        "file": "municipalities.json",
        "label": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "ro": "Municipii",
+        "bg": "Общини"
        },
        "subs": {
-        "en": "Administrative units"
+        "en": "Administrative units",
+        "ro": "Unități administrative",
+        "bg": "Административни единици"
        }
       },
       {
@@ -286,10 +305,14 @@
        "role": "region",
        "file": "counties.json",
        "label": {
-        "en": "Counties"
+        "en": "Counties",
+        "ro": "Județe",
+        "bg": "Области"
        },
        "subs": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "ro": "Municipii",
+        "bg": "Общини"
        }
       },
       {
@@ -297,10 +320,14 @@
        "role": "country",
        "file": "country.json",
        "label": {
-        "en": "Country"
+        "en": "Country",
+        "ro": "Țară",
+        "bg": "Страна"
        },
        "subs": {
-        "en": "Counties"
+        "en": "Counties",
+        "ro": "Județe",
+        "bg": "Области"
        }
       }
      ]
@@ -310,7 +337,9 @@
   {
    "id": "mk",
    "name": {
-    "en": "North Macedonia"
+    "en": "North Macedonia",
+    "ro": "Macedonia de Nord",
+    "bg": "Северна Македония"
    },
    "view": {
     "longitude": 21.7,
@@ -322,7 +351,9 @@
     {
      "id": "2021",
      "label": {
-      "en": "2021 census"
+      "en": "2021 census",
+      "ro": "Recensământ 2021",
+      "bg": "Преброяване 2021"
      },
      "datasets": [
       {
@@ -330,7 +361,9 @@
        "role": "unit",
        "file": "settlements.json",
        "label": {
-        "en": "Settlements"
+        "en": "Settlements",
+        "ro": "Localități",
+        "bg": "Населени места"
        }
       },
       {
@@ -338,10 +371,14 @@
        "role": "region",
        "file": "municipalities.json",
        "label": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "ro": "Comune",
+        "bg": "Общини"
        },
        "subs": {
-        "en": "Settlements"
+        "en": "Settlements",
+        "ro": "Localități",
+        "bg": "Населени места"
        }
       },
       {
@@ -349,10 +386,14 @@
        "role": "country",
        "file": "country.json",
        "label": {
-        "en": "Country"
+        "en": "Country",
+        "ro": "Țară",
+        "bg": "Страна"
        },
        "subs": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "ro": "Comune",
+        "bg": "Общини"
        }
       }
      ]
