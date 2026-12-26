@@ -186,7 +186,7 @@ async function loadMeta(c,n){const M=await getJSON(dpath(c,n,'meta.json'));META[
   if(!M._t){M._t=1;for(const k of ['eth','rel'])for(const l in M.names[k])if(T[l])T[l][k+'_'+c+'_'+n]=M.names[k][l];for(const l in M.info)if(T[l])T[l]['info_'+c+'_'+n]=M.info[l]}
   return M}
 const JTR={'City of Skopje':{ro:'Orașul Skopje',bg:'Град Скопие',mk:'Град Скопје',sq:'Qyteti i Shkupit'}}; /* region names that are words, not just place names */
-const nm_=o=>(S.lang==='bg'&&o.nb)||o.n,jm_=o=>(S.lang==='bg'&&o.jb)||(JTR[o.j]||{})[S.lang]||o.j; /* area / region name in the interface language (nb / jb = Bulgarian, only the Bulgarian census has them) */
+const nm_=o=>(S.lang==='bg'&&o.nb)||(S.lang==='mk'&&o.nm)||o.n,jm_=o=>(S.lang==='bg'&&o.jb)||(S.lang==='mk'&&o.jm)||(JTR[o.j]||{})[S.lang]||o.j; /* area / region name in the interface language (nb / jb = Bulgarian, only the Bulgarian census has them) */
 const pn=p=>p._c?t('c_'+(p._cty||S.cty)):tc(nm_(p))+(p.u?' †':''); /* area name; the country-level area is named in the UI language */
 const nq=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const rgb=B=>{const o={};for(const k in B)o[k]=[0,2,4].map(i=>parseInt(B[k].slice(i,i+2),16));return o};
@@ -204,7 +204,7 @@ function prep(d,M){const F=d.data.features;d.tot=0;d.hasS=false;d.hasU=false;d.u
   const walk=a=>a.forEach(u=>{derive(u,M);if(u.c)walk(u.c)});
   for(const [i,f] of F.entries()){const p=f.properties;p._i=i;d.tot+=p.p;if(d.role==='country')p._c=1;
     derive(p,M);for(const D of Object.values(DOM))if(p[D.e])p[D.e].forEach((v,i)=>{if(v!=null)d.rec[D.id].add(i)});if(p.u){d.hasU=true;d.uids.add(p.u)}if(p.b){d.hasS=true;walk(p.b)}
-    p._q=nq(p.n+' '+(p.nb||'')+' '+(p.j||'')+' '+(p.jb||'')+(p._c||p._cty?' '+LANGS.map(l=>T[l.id]['c_'+(p._cty||d.country)]||'').join(' '):''))}}
+    p._q=nq(p.n+' '+(p.nb||'')+' '+(p.j||'')+' '+(p.jb||'')+' '+(p.nm||'')+' '+(p.jm||'')+(p._c||p._cty?' '+LANGS.map(l=>T[l.id]['c_'+(p._cty||d.country)]||'').join(' '):''))}}
 function applyMeta(M){for(const D of Object.values(DOM)){D.base=rgb(M.colors[D.id]);D.oth=M.other[D.id];D.na=[].concat(M.unavailable[D.id])}}
 async function fetchDs(d){const url=dpath(d.country,d.census,d.file),lu=url.replace(/\.json$/,'.lite.json');
   const topo=isLite()?await getJSON(lu).catch(()=>getJSON(url)):await getJSON(url),o=topo.objects.u;delete cache[url];delete cache[lu]; /* the parsed file is not kept: it would double the memory */
@@ -422,7 +422,7 @@ async function loadMulti(){
   Mm._t=1;META['_m_m']=Mm;for(const l of ids){T[l]['eth__m_m']=Mm.names.eth[l];T[l]['rel__m_m']=Mm.names.rel[l];T[l]['info__m_m']=Mm.info[l]}
   const F=[],parts=[],bf=[];
   items.forEach((it,pi)=>{const c=it.c,{xeth:ex,xrel:rx,neth:ne,nrel:nr}=it,cl=u=>{const o={...u};if(u.e)o.e=rm(u.e,ex,ne);if(u.r)o.r=rm(u.r,rx,nr);if(u.c)o.c=u.c.map(cl);if(u.u)o.u=c+':'+u.u;return o},
-    fs=it.d.data.features.map(f=>{const p=f.properties,q={n:p.n,p:p.p,_cty:c,_sid:it.d.id,_k:c+'_'+it.cn,_nw:it.M.withheld===false};for(const x of ['nb','j','jb'])if(p[x]!=null)q[x]=p[x];
+    fs=it.d.data.features.map(f=>{const p=f.properties,q={n:p.n,p:p.p,_cty:c,_sid:it.d.id,_k:c+'_'+it.cn,_nw:it.M.withheld===false};for(const x of ['nb','nm','j','jb','jm'])if(p[x]!=null)q[x]=p[x];
       if(p.u)q.u=c+':'+p.u;if(it.d.role==='country')q._c=1;if(p.e)q.e=rm(p.e,ex,ne);if(p.r)q.r=rm(p.r,rx,nr);if(p.b)q.b=p.b.map(cl);return {type:'Feature',properties:q,geometry:f.geometry}});
     F.push(...fs);parts.push({role:it.d.role,F:fs,k:String(pi)});if(it.d.role==='unit'&&it.d.borders)bf.push(...it.d.borders.features)});
   const MD={id:'m',country:'_m',census:'m',role:'unit',file:null,data:{type:'FeatureCollection',features:F},borders:{type:'FeatureCollection',features:bf},parts,v:++MV};
