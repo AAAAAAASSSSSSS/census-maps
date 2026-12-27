@@ -150,6 +150,31 @@
     "Macedón",
     "Egyéb nemzetiség",
     "Nincs információ"
+   ],
+   "el": [
+    "Ρουμάνοι",
+    "Ούγγροι",
+    "Ρομά",
+    "Ουκρανοί",
+    "Γερμανοί",
+    "Τούρκοι",
+    "Ρώσοι Λιποβάνοι",
+    "Τάταροι",
+    "Σέρβοι",
+    "Σλοβάκοι",
+    "Βούλγαροι",
+    "Κροάτες",
+    "Έλληνες",
+    "Ιταλοί",
+    "Εβραίοι",
+    "Τσέχοι",
+    "Πολωνοί",
+    "Ρουθήνοι",
+    "Αρμένιοι",
+    "Αλβανοί",
+    "Σλαβομακεδόνες",
+    "Άλλη εθνότητα",
+    "Μη διαθέσιμη πληροφορία"
    ]
   },
   "rel": {
@@ -210,7 +235,7 @@
     "Християнско петдесятно вероизповедание – Апостолска църква на Бога в Румъния",
     "Румънска църква, обединена с Рим – гръкокатолическа",
     "Съюз на баптистките църкви в Румъния",
-    "Християнска адвентистка църква от седмия ден в Румъния",
+    "Християнска църква на адвентистите от седмия ден в Румъния",
     "Мюсюлманско вероизповедание",
     "Унгарска унитарианска църква",
     "Религиозна организация „Свидетели на Йехова“",
@@ -302,6 +327,31 @@
     "Ateista",
     "Agnosztikus",
     "Nincs információ"
+   ],
+   "el": [
+    "Ρουμανική Ορθόδοξη Εκκλησία",
+    "Ρωμαιοκαθολική Εκκλησία",
+    "Μεταρρυθμισμένη Εκκλησία της Ρουμανίας",
+    "Πεντηκοστιανό Χριστιανικό Δόγμα – Αποστολική Εκκλησία του Θεού της Ρουμανίας",
+    "Ρουμανική Εκκλησία Ενωμένη με τη Ρώμη – Ελληνοκαθολική",
+    "Ένωση Βαπτιστικών Εκκλησιών της Ρουμανίας",
+    "Χριστιανική Εκκλησία Αντβεντιστών της Έβδομης Ημέρας της Ρουμανίας",
+    "Μουσουλμανικό δόγμα",
+    "Ουγγρική Ουνιταριανή Εκκλησία",
+    "Θρησκευτική Οργάνωση των Μαρτύρων του Ιεχωβά",
+    "Ένωση Ευαγγελικών Χριστιανικών Εκκλησιών της Ρουμανίας",
+    "Ρωσική Χριστιανική Εκκλησία Παλαιού Τυπικού της Ρουμανίας",
+    "Ευαγγελική Λουθηρανική Εκκλησία της Ρουμανίας",
+    "Σερβική Ορθόδοξη Επισκοπή Τιμισοάρας",
+    "Ρουμανική Ευαγγελική Εκκλησία",
+    "Ευαγγελική Εκκλησία Αυγουστιανής Ομολογίας της Ρουμανίας",
+    "Ομοσπονδία Εβραϊκών Κοινοτήτων της Ρουμανίας – Μωσαϊκό δόγμα",
+    "Αρχιεπισκοπή της Αρμενικής Εκκλησίας",
+    "Άλλη θρησκεία",
+    "Χωρίς θρησκεία",
+    "Άθεοι",
+    "Αγνωστικιστές",
+    "Μη διαθέσιμη πληροφορία"
    ]
   }
  },
@@ -357,6 +407,7 @@
   "bg": "Тези карти са създадени с данни от преброяването на населението в Румъния през 2021 г., достъпни на <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">страницата с окончателните резултати на сайта на преброяването (recensamantromania.ro)</a>.",
   "mk": "Овие карти се изработени со податоци од романскиот попис од 2021 година, достапни на <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">страницата со конечни резултати на веб-местото на пописот (recensamantromania.ro)</a>.",
   "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi rumun i vitit 2021, të disponueshme në <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">faqen e rezultateve përfundimtare të regjistrimit (recensamantromania.ro)</a>.",
-  "hu": "A térképek a 2021-es romániai népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">a népszámlálás honlapjának végleges eredményeket közlő oldalán (recensamantromania.ro)</a>."
+  "hu": "A térképek a 2021-es romániai népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">a népszámlálás honlapjának végleges eredményeket közlő oldalán (recensamantromania.ro)</a>.",
+  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της απογραφής 2021 της Ρουμανίας, που διατίθενται στη <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">σελίδα των οριστικών αποτελεσμάτων του ιστότοπου της απογραφής (recensamantromania.ro)</a>."
  }
 }
