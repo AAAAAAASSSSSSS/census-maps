@@ -25,7 +25,8 @@
       "bg": "Преброяване 2021",
       "mk": "Попис 2021",
       "sq": "Regjistrimi 2021",
-      "hu": "2021-es népszámlálás"
+      "hu": "2021-es népszámlálás",
+      "el": "Απογραφή 2021"
      },
      "datasets": [
       {
@@ -38,7 +39,8 @@
         "bg": "Комуни",
         "mk": "Комуни",
         "sq": "Komunat",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Κοινότητες"
        }
       },
       {
@@ -51,7 +53,8 @@
         "bg": "Окръзи",
         "mk": "Окрузи",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        },
        "subs": {
         "en": "Communes, towns and municipalities",
@@ -59,7 +62,8 @@
         "bg": "Комуни, градове и общини",
         "mk": "Комуни, градови и општини",
         "sq": "Komuna, qytete dhe bashki",
-        "hu": "Községek, városok és municípiumok"
+        "hu": "Községek, városok és municípiumok",
+        "el": "Κοινότητες, πόλεις και δήμοι"
        }
       },
       {
@@ -72,7 +76,8 @@
         "bg": "Страна",
         "mk": "Држава",
         "sq": "Shteti",
-        "hu": "Ország"
+        "hu": "Ország",
+        "el": "Χώρα"
        },
        "subs": {
         "en": "Counties",
@@ -80,7 +85,8 @@
         "bg": "Окръзи",
         "mk": "Окрузи",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        }
       }
      ]
@@ -228,7 +234,8 @@
       "ro": "Recensământ 2022",
       "mk": "Попис 2022",
       "sq": "Regjistrimi 2022",
-      "hu": "2022-es népszámlálás"
+      "hu": "2022-es népszámlálás",
+      "el": "Απογραφή 2022"
      },
      "datasets": [
       {
@@ -241,7 +248,8 @@
         "ro": "Localități",
         "mk": "Населени места",
         "sq": "Vendbanimet",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Δήμοι"
        }
       },
       {
@@ -254,7 +262,8 @@
         "ro": "Districte",
         "mk": "Окрузи",
         "sq": "Rrethet",
-        "hu": "Járások"
+        "hu": "Járások",
+        "el": "Επαρχίες"
        },
        "subs": {
         "en": "Settlements",
@@ -262,7 +271,8 @@
         "ro": "Localități",
         "mk": "Населени места",
         "sq": "Vendbanimet",
-        "hu": "Települések"
+        "hu": "Települések",
+        "el": "Οικισμοί"
        }
       },
       {
@@ -275,7 +285,8 @@
         "ro": "Județe",
         "mk": "Жупании",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        },
        "subs": {
         "en": "Districts",
@@ -283,7 +294,8 @@
         "ro": "Districte",
         "mk": "Окрузи",
         "sq": "Rrethet",
-        "hu": "Járások"
+        "hu": "Járások",
+        "el": "Επαρχίες"
        }
       },
       {
@@ -296,7 +308,8 @@
         "ro": "Țară",
         "mk": "Држава",
         "sq": "Shteti",
-        "hu": "Ország"
+        "hu": "Ország",
+        "el": "Χώρα"
        },
        "subs": {
         "en": "Counties",
@@ -304,7 +317,8 @@
         "ro": "Județe",
         "mk": "Жупании",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        }
       }
      ]
@@ -337,7 +351,8 @@
       "bg": "Преброяване 2023",
       "mk": "Попис 2023",
       "sq": "Regjistrimi 2023",
-      "hu": "2023-as népszámlálás"
+      "hu": "2023-as népszámlálás",
+      "el": "Απογραφή 2023"
      },
      "datasets": [
       {
@@ -350,7 +365,8 @@
         "bg": "Административни единици",
         "mk": "Административни единици",
         "sq": "Njësitë administrative",
-        "hu": "Közigazgatási egységek"
+        "hu": "Közigazgatási egységek",
+        "el": "Διοικητικές ενότητες"
        }
       },
       {
@@ -363,7 +379,8 @@
         "bg": "Общини",
         "mk": "Општини",
         "sq": "Bashkitë",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Δήμοι"
        },
        "subs": {
         "en": "Administrative units",
@@ -371,7 +388,8 @@
         "bg": "Административни единици",
         "mk": "Административни единици",
         "sq": "Njësitë administrative",
-        "hu": "Közigazgatási egységek"
+        "hu": "Közigazgatási egységek",
+        "el": "Διοικητικές ενότητες"
        }
       },
       {
@@ -384,7 +402,8 @@
         "bg": "Области",
         "mk": "Области",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        },
        "subs": {
         "en": "Municipalities",
@@ -392,7 +411,8 @@
         "bg": "Общини",
         "mk": "Општини",
         "sq": "Bashkitë",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Δήμοι"
        }
       },
       {
@@ -405,7 +425,8 @@
         "bg": "Страна",
         "mk": "Држава",
         "sq": "Shteti",
-        "hu": "Ország"
+        "hu": "Ország",
+        "el": "Χώρα"
        },
        "subs": {
         "en": "Counties",
@@ -413,7 +434,8 @@
         "bg": "Области",
         "mk": "Области",
         "sq": "Qarqet",
-        "hu": "Megyék"
+        "hu": "Megyék",
+        "el": "Κομητείες"
        }
       }
      ]
@@ -446,7 +468,8 @@
       "bg": "Преброяване 2021",
       "mk": "Попис 2021",
       "sq": "Regjistrimi 2021",
-      "hu": "2021-es népszámlálás"
+      "hu": "2021-es népszámlálás",
+      "el": "Απογραφή 2021"
      },
      "datasets": [
       {
@@ -459,7 +482,8 @@
         "bg": "Населени места",
         "mk": "Населени места",
         "sq": "Vendbanimet",
-        "hu": "Települések"
+        "hu": "Települések",
+        "el": "Οικισμοί"
        }
       },
       {
@@ -472,7 +496,8 @@
         "bg": "Общини",
         "mk": "Општини",
         "sq": "Komunat",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Δήμοι"
        },
        "subs": {
         "en": "Settlements",
@@ -480,7 +505,8 @@
         "bg": "Населени места",
         "mk": "Населени места",
         "sq": "Vendbanimet",
-        "hu": "Települések"
+        "hu": "Települések",
+        "el": "Οικισμοί"
        }
       },
       {
@@ -493,7 +519,8 @@
         "bg": "Страна",
         "mk": "Држава",
         "sq": "Shteti",
-        "hu": "Ország"
+        "hu": "Ország",
+        "el": "Χώρα"
        },
        "subs": {
         "en": "Municipalities",
@@ -501,7 +528,8 @@
         "bg": "Общини",
         "mk": "Општини",
         "sq": "Komunat",
-        "hu": "Községek"
+        "hu": "Községek",
+        "el": "Δήμοι"
        }
       }
      ]
@@ -515,7 +543,9 @@
     "mk": "Грција",
     "sq": "Greqia",
     "hu": "Görögország",
-    "el": "Ελλάδα"
+    "el": "Ελλάδα",
+    "ro": "Grecia",
+    "bg": "Гърция"
    },
    "view": {
     "longitude": 24.3,
@@ -528,7 +558,12 @@
      "id": "2021",
      "label": {
       "en": "2021 census",
-      "el": "Απογραφή 2021"
+      "el": "Απογραφή 2021",
+      "ro": "Recensământ 2021",
+      "bg": "Преброяване 2021",
+      "mk": "Попис 2021",
+      "sq": "Regjistrimi 2021",
+      "hu": "2021-es népszámlálás"
      },
      "modes": [
       "pop"
@@ -540,11 +575,21 @@
        "file": "communities.json",
        "label": {
         "en": "Communities",
-        "el": "Κοινότητες"
+        "el": "Κοινότητες",
+        "ro": "Comunități",
+        "bg": "Общности",
+        "mk": "Заедници",
+        "sq": "Komunitetet",
+        "hu": "Közösségek"
        },
        "subs": {
         "en": "Settlements",
-        "el": "Οικισμοί"
+        "el": "Οικισμοί",
+        "ro": "Localități",
+        "bg": "Населени места",
+        "mk": "Населени места",
+        "sq": "Vendbanimet",
+        "hu": "Települések"
        }
       },
       {
@@ -553,11 +598,21 @@
        "file": "municipalities.json",
        "label": {
         "en": "Municipalities",
-        "el": "Δήμοι"
+        "el": "Δήμοι",
+        "ro": "Municipalități",
+        "bg": "Общини",
+        "mk": "Општини",
+        "sq": "Bashkitë",
+        "hu": "Községek"
        },
        "subs": {
         "en": "Settlements",
-        "el": "Οικισμοί"
+        "el": "Οικισμοί",
+        "ro": "Localități",
+        "bg": "Населени места",
+        "mk": "Населени места",
+        "sq": "Vendbanimet",
+        "hu": "Települések"
        }
       },
       {
@@ -566,11 +621,21 @@
        "file": "regional-units.json",
        "label": {
         "en": "Regional units",
-        "el": "Περιφερειακές ενότητες"
+        "el": "Περιφερειακές ενότητες",
+        "ro": "Unități regionale",
+        "bg": "Регионални единици",
+        "mk": "Регионални единици",
+        "sq": "Njësitë rajonale",
+        "hu": "Regionális egységek"
        },
        "subs": {
         "en": "Municipalities",
-        "el": "Δήμοι"
+        "el": "Δήμοι",
+        "ro": "Municipalități",
+        "bg": "Общини",
+        "mk": "Општини",
+        "sq": "Bashkitë",
+        "hu": "Községek"
        }
       },
       {
@@ -579,11 +644,21 @@
        "file": "peripheries.json",
        "label": {
         "en": "Regions",
-        "el": "Περιφέρειες"
+        "el": "Περιφέρειες",
+        "ro": "Regiuni",
+        "bg": "Региони",
+        "mk": "Региони",
+        "sq": "Rajonet",
+        "hu": "Régiók"
        },
        "subs": {
         "en": "Regional units",
-        "el": "Περιφερειακές ενότητες"
+        "el": "Περιφερειακές ενότητες",
+        "ro": "Unități regionale",
+        "bg": "Регионални единици",
+        "mk": "Регионални единици",
+        "sq": "Njësitë rajonale",
+        "hu": "Regionális egységek"
        }
       },
       {
@@ -592,11 +667,21 @@
        "file": "country.json",
        "label": {
         "en": "Country",
-        "el": "Χώρα"
+        "el": "Χώρα",
+        "ro": "Țară",
+        "bg": "Страна",
+        "mk": "Држава",
+        "sq": "Shteti",
+        "hu": "Ország"
        },
        "subs": {
         "en": "Regions",
-        "el": "Περιφέρειες"
+        "el": "Περιφέρειες",
+        "ro": "Regiuni",
+        "bg": "Региони",
+        "mk": "Региони",
+        "sq": "Rajonet",
+        "hu": "Régiók"
        }
       }
      ]
