@@ -9,6 +9,7 @@ import numpy as np
 from topo_lite import _dp
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 TOL = {'unit': 250, 'region': 350, 'country': 500}                        # metres a simplified border may move away from the real one
+OWN = {'gr-communities': 120}                                               # small town communities need finer borders
 ISLET = 0.5                                                               # km2: smaller separate pieces are left out (an area always keeps its largest)
 
 def lite(t, tol):
@@ -59,7 +60,7 @@ for c in R['countries']:
     for n in c['censuses']:
         for d in n['datasets']:
             f = os.path.join(ROOT, c['id'], n['id'], d['file']); out = f[:-5] + '.lite.json'
-            t = json.load(open(f, encoding='utf-8')); u = lite(t, TOL[d['role']])
+            t = json.load(open(f, encoding='utf-8')); u = lite(t, OWN.get(d['id'], TOL[d['role']]))
             json.dump(u, open(out, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
             pts = lambda x: sum(len(a) for a in x['arcs'])
             print(f"{d['id']:22} points {pts(t):>8} -> {pts(u):>7}   size {os.path.getsize(f) / 1e6:6.2f} -> {os.path.getsize(out) / 1e6:5.2f} MB")
