@@ -7,7 +7,8 @@
     "ro": "România",
     "bg": "Румъния",
     "mk": "Романија",
-    "sq": "Rumania"
+    "sq": "Rumania",
+    "hu": "Románia"
    },
    "view": {
     "longitude": 25,
@@ -22,7 +23,8 @@
       "ro": "Recensământ 2021",
       "bg": "Преброяване 2021",
       "mk": "Попис 2021",
-      "sq": "Regjistrimi 2021"
+      "sq": "Regjistrimi 2021",
+      "hu": "2021-es népszámlálás"
      },
      "datasets": [
       {
@@ -34,7 +36,8 @@
         "ro": "Comune",
         "bg": "Комуни",
         "mk": "Комуни",
-        "sq": "Komunat"
+        "sq": "Komunat",
+        "hu": "Községek"
        }
       },
       {
@@ -46,14 +49,16 @@
         "ro": "Județe",
         "bg": "Окръзи",
         "mk": "Окрузи",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        },
        "subs": {
         "en": "Communes, towns and municipalities",
         "ro": "Comune, orașe și municipii",
         "bg": "Комуни, градове и общини",
         "mk": "Комуни, градови и општини",
-        "sq": "Komuna, qytete dhe bashki"
+        "sq": "Komuna, qytete dhe bashki",
+        "hu": "Községek, városok és municípiumok"
        }
       },
       {
@@ -65,14 +70,16 @@
         "ro": "Țară",
         "bg": "Страна",
         "mk": "Држава",
-        "sq": "Shteti"
+        "sq": "Shteti",
+        "hu": "Ország"
        },
        "subs": {
         "en": "Counties",
         "ro": "Județe",
         "bg": "Окръзи",
         "mk": "Окрузи",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        }
       }
      ]
@@ -86,7 +93,8 @@
     "ro": "Moldova",
     "bg": "Молдова",
     "mk": "Молдавија",
-    "sq": "Moldavia"
+    "sq": "Moldavia",
+    "hu": "Moldova"
    },
    "view": {
     "longitude": 28.4,
@@ -131,7 +139,8 @@
     "ro": "Bulgaria",
     "bg": "България",
     "mk": "Бугарија",
-    "sq": "Bullgaria"
+    "sq": "Bullgaria",
+    "hu": "Bulgária"
    },
    "view": {
     "longitude": 25.2,
@@ -197,7 +206,8 @@
     "bg": "Унгария",
     "ro": "Ungaria",
     "mk": "Унгарија",
-    "sq": "Hungaria"
+    "sq": "Hungaria",
+    "hu": "Magyarország"
    },
    "view": {
     "longitude": 19.5,
@@ -213,7 +223,8 @@
       "bg": "Преброяване 2022",
       "ro": "Recensământ 2022",
       "mk": "Попис 2022",
-      "sq": "Regjistrimi 2022"
+      "sq": "Regjistrimi 2022",
+      "hu": "2022-es népszámlálás"
      },
      "datasets": [
       {
@@ -225,7 +236,8 @@
         "bg": "Населени места",
         "ro": "Localități",
         "mk": "Населени места",
-        "sq": "Vendbanimet"
+        "sq": "Vendbanimet",
+        "hu": "Községek"
        }
       },
       {
@@ -237,14 +249,16 @@
         "bg": "Райони",
         "ro": "Districte",
         "mk": "Окрузи",
-        "sq": "Rrethet"
+        "sq": "Rrethet",
+        "hu": "Járások"
        },
        "subs": {
         "en": "Settlements",
         "bg": "Населени места",
         "ro": "Localități",
         "mk": "Населени места",
-        "sq": "Vendbanimet"
+        "sq": "Vendbanimet",
+        "hu": "Települések"
        }
       },
       {
@@ -256,14 +270,16 @@
         "bg": "Области",
         "ro": "Județe",
         "mk": "Жупании",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        },
        "subs": {
         "en": "Districts",
         "bg": "Райони",
         "ro": "Districte",
         "mk": "Окрузи",
-        "sq": "Rrethet"
+        "sq": "Rrethet",
+        "hu": "Járások"
        }
       },
       {
@@ -275,14 +291,16 @@
         "bg": "Страна",
         "ro": "Țară",
         "mk": "Држава",
-        "sq": "Shteti"
+        "sq": "Shteti",
+        "hu": "Ország"
        },
        "subs": {
         "en": "Counties",
         "bg": "Области",
         "ro": "Județe",
         "mk": "Жупании",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        }
       }
      ]
@@ -296,7 +314,8 @@
     "ro": "Albania",
     "bg": "Албания",
     "mk": "Албанија",
-    "sq": "Shqipëria"
+    "sq": "Shqipëria",
+    "hu": "Albánia"
    },
    "view": {
     "longitude": 20.1,
@@ -312,7 +331,8 @@
       "ro": "Recensământ 2023",
       "bg": "Преброяване 2023",
       "mk": "Попис 2023",
-      "sq": "Regjistrimi 2023"
+      "sq": "Regjistrimi 2023",
+      "hu": "2023-as népszámlálás"
      },
      "datasets": [
       {
@@ -324,7 +344,8 @@
         "ro": "Unități administrative",
         "bg": "Административни единици",
         "mk": "Административни единици",
-        "sq": "Njësitë administrative"
+        "sq": "Njësitë administrative",
+        "hu": "Közigazgatási egységek"
        }
       },
       {
@@ -336,14 +357,16 @@
         "ro": "Municipii",
         "bg": "Общини",
         "mk": "Општини",
-        "sq": "Bashkitë"
+        "sq": "Bashkitë",
+        "hu": "Községek"
        },
        "subs": {
         "en": "Administrative units",
         "ro": "Unități administrative",
         "bg": "Административни единици",
         "mk": "Административни единици",
-        "sq": "Njësitë administrative"
+        "sq": "Njësitë administrative",
+        "hu": "Közigazgatási egységek"
        }
       },
       {
@@ -355,14 +378,16 @@
         "ro": "Județe",
         "bg": "Области",
         "mk": "Области",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        },
        "subs": {
         "en": "Municipalities",
         "ro": "Municipii",
         "bg": "Общини",
         "mk": "Општини",
-        "sq": "Bashkitë"
+        "sq": "Bashkitë",
+        "hu": "Községek"
        }
       },
       {
@@ -374,14 +399,16 @@
         "ro": "Țară",
         "bg": "Страна",
         "mk": "Држава",
-        "sq": "Shteti"
+        "sq": "Shteti",
+        "hu": "Ország"
        },
        "subs": {
         "en": "Counties",
         "ro": "Județe",
         "bg": "Области",
         "mk": "Области",
-        "sq": "Qarqet"
+        "sq": "Qarqet",
+        "hu": "Megyék"
        }
       }
      ]
@@ -395,7 +422,8 @@
     "ro": "Macedonia de Nord",
     "bg": "Северна Македония",
     "mk": "Северна Македонија",
-    "sq": "Maqedonia e Veriut"
+    "sq": "Maqedonia e Veriut",
+    "hu": "Észak-Macedónia"
    },
    "view": {
     "longitude": 21.7,
@@ -411,7 +439,8 @@
       "ro": "Recensământ 2021",
       "bg": "Преброяване 2021",
       "mk": "Попис 2021",
-      "sq": "Regjistrimi 2021"
+      "sq": "Regjistrimi 2021",
+      "hu": "2021-es népszámlálás"
      },
      "datasets": [
       {
@@ -423,7 +452,8 @@
         "ro": "Localități",
         "bg": "Населени места",
         "mk": "Населени места",
-        "sq": "Vendbanimet"
+        "sq": "Vendbanimet",
+        "hu": "Települések"
        }
       },
       {
@@ -435,14 +465,16 @@
         "ro": "Comune",
         "bg": "Общини",
         "mk": "Општини",
-        "sq": "Komunat"
+        "sq": "Komunat",
+        "hu": "Községek"
        },
        "subs": {
         "en": "Settlements",
         "ro": "Localități",
         "bg": "Населени места",
         "mk": "Населени места",
-        "sq": "Vendbanimet"
+        "sq": "Vendbanimet",
+        "hu": "Települések"
        }
       },
       {
@@ -454,14 +486,16 @@
         "ro": "Țară",
         "bg": "Страна",
         "mk": "Држава",
-        "sq": "Shteti"
+        "sq": "Shteti",
+        "hu": "Ország"
        },
        "subs": {
         "en": "Municipalities",
         "ro": "Comune",
         "bg": "Общини",
         "mk": "Општини",
-        "sq": "Komunat"
+        "sq": "Komunat",
+        "hu": "Községek"
        }
       }
      ]
@@ -473,7 +507,8 @@
    "name": {
     "en": "Greece",
     "mk": "Грција",
-    "sq": "Greqia"
+    "sq": "Greqia",
+    "hu": "Görögország"
    },
    "view": {
     "longitude": 24.3,
