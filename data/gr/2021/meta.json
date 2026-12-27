@@ -2,11 +2,21 @@
  "names": {
   "eth": {
    "en": [],
-   "el": []
+   "el": [],
+   "ro": [],
+   "bg": [],
+   "mk": [],
+   "sq": [],
+   "hu": []
   },
   "rel": {
    "en": [],
-   "el": []
+   "el": [],
+   "ro": [],
+   "bg": [],
+   "mk": [],
+   "sq": [],
+   "hu": []
   }
  },
  "colors": {
@@ -24,7 +34,12 @@
  "withheld": false,
  "info": {
   "en": "These maps were created using data from the 2021 census of Greece, available from <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">the Hellenic Statistical Authority (ELSTAT) (statistics.gr)</a>.<br>The Greek census does not ask about ethnicity or religion, so only the population is available.",
-  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της Απογραφής 2021 της Ελλάδας, που διατίθενται από <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">την Ελληνική Στατιστική Αρχή (ΕΛΣΤΑΤ) (statistics.gr)</a>.<br>Η ελληνική απογραφή δεν περιλαμβάνει ερωτήσεις για την εθνοτική καταγωγή ή το θρήσκευμα, επομένως διατίθεται μόνο ο πληθυσμός."
+  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της Απογραφής 2021 της Ελλάδας, που διατίθενται από <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">την Ελληνική Στατιστική Αρχή (ΕΛΣΤΑΤ) (statistics.gr)</a>.<br>Η ελληνική απογραφή δεν περιλαμβάνει ερωτήσεις για την εθνοτική καταγωγή ή το θρήσκευμα, επομένως διατίθεται μόνο ο πληθυσμός.",
+  "ro": "Aceste hărți au fost realizate cu date de la recensământul din 2021 al Greciei, disponibile la <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">Autoritatea Elenă de Statistică (ELSTAT) (statistics.gr)</a>.<br>Recensământul grec nu întreabă despre etnie sau religie, așa că este disponibilă doar populația.",
+  "bg": "Тези карти са създадени с данни от преброяването на населението в Гърция през 2021 г., достъпни от <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">Гръцката статистическа служба (ELSTAT) (statistics.gr)</a>.<br>Гръцкото преброяване не включва въпроси за етническата принадлежност и вероизповеданието, затова са достъпни само данни за населението.",
+  "mk": "Овие карти се изработени со податоци од пописот во Грција во 2021 година, достапни од <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">Грчкиот завод за статистика (ELSTAT) (statistics.gr)</a>.<br>Грчкиот попис не прашува за етничка припадност или религија, па достапно е само населението.",
+  "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi i vitit 2021 në Greqi, të disponueshme nga <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">Autoriteti Statistikor Helen (ELSTAT) (statistics.gr)</a>.<br>Regjistrimi grek nuk pyet për përkatësinë etnike apo fenë, prandaj ofrohet vetëm popullsia.",
+  "hu": "A térképek a 2021-es görög népszámlálás adataiból készültek, amelyek forrása <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">a Görög Statisztikai Hivatal (ELSTAT) (statistics.gr)</a>.<br>A görög népszámlálás nem kérdez rá a nemzetiségre és a vallásra, ezért csak a népességszám érhető el."
  },
  "ethNote": {
   "en": ""
@@ -32,13 +47,23 @@
  "short": {
   "nofig": {
    "en": "No figure in the census table †",
-   "el": "Χωρίς στοιχείο στον πίνακα της απογραφής †"
+   "el": "Χωρίς στοιχείο στον πίνακα της απογραφής †",
+   "ro": "Fără cifră în tabelul recensământului †",
+   "bg": "Няма стойност в таблицата от преброяването †",
+   "mk": "Нема бројка во пописната табела †",
+   "sq": "Pa shifër në tabelën e regjistrimit †",
+   "hu": "Nincs adat a népszámlálási táblázatban †"
   }
  },
  "unofficial": {
   "nofig": {
    "en": "The ELSTAT table has no row for this community, so it is shown with 0 residents.",
-   "el": "Ο πίνακας της ΕΛΣΤΑΤ δεν έχει γραμμή για αυτή την κοινότητα, γι’ αυτό εμφανίζεται με 0 κατοίκους."
+   "el": "Ο πίνακας της ΕΛΣΤΑΤ δεν έχει γραμμή για αυτή την κοινότητα, γι’ αυτό εμφανίζεται με 0 κατοίκους.",
+   "ro": "Tabelul ELSTAT nu are niciun rând pentru această comunitate, așa că este afișată cu 0 locuitori.",
+   "bg": "В таблицата на ELSTAT няма ред за тази общност, затова тя е показана с 0 жители.",
+   "mk": "Табелата на ELSTAT нема ред за оваа заедница, па затоа е прикажана со 0 жители.",
+   "sq": "Tabela e ELSTAT nuk ka rresht për këtë komunitet, prandaj ai shfaqet me 0 banorë.",
+   "hu": "Az ELSTAT táblázatában nincs sor ehhez a közösséghez, ezért 0 lakossal szerepel."
   }
  }
 }
