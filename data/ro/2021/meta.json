@@ -125,6 +125,31 @@
     "Maqedonas",
     "Përkatësi tjetër etnike",
     "Informacion i padisponueshëm"
+   ],
+   "hu": [
+    "Román",
+    "Magyar",
+    "Roma",
+    "Ukrán",
+    "Német",
+    "Török",
+    "Lipován orosz",
+    "Tatár",
+    "Szerb",
+    "Szlovák",
+    "Bolgár",
+    "Horvát",
+    "Görög",
+    "Olasz",
+    "Zsidó",
+    "Cseh",
+    "Lengyel",
+    "Ruszin",
+    "Örmény",
+    "Albán",
+    "Macedón",
+    "Egyéb nemzetiség",
+    "Nincs információ"
    ]
   },
   "rel": {
@@ -252,6 +277,31 @@
     "Ateist",
     "Agnostik",
     "Informacion i padisponueshëm"
+   ],
+   "hu": [
+    "Román ortodox egyház",
+    "Római katolikus egyház",
+    "Romániai református egyház",
+    "Pünkösdi keresztény felekezet – Romániai Isten Apostoli Egyháza",
+    "Rómával egyesült román görögkatolikus egyház",
+    "Romániai Baptista Gyülekezetek Szövetsége",
+    "Romániai Hetednapi Adventista Keresztény Egyház",
+    "Muszlim felekezet",
+    "Magyar unitárius egyház",
+    "Jehova Tanúi vallási szervezet",
+    "Romániai Evangéliumi Keresztény Egyházak Szövetsége",
+    "Romániai orosz óhitű keresztény egyház",
+    "Romániai evangélikus-lutheránus egyház",
+    "Temesvári szerb ortodox püspökség",
+    "Román evangéliumi egyház",
+    "Romániai ágostai hitvallású evangélikus egyház",
+    "Romániai Zsidó Hitközségek Szövetsége – mózeshitű felekezet",
+    "Örmény egyház főegyházmegyéje",
+    "Egyéb vallás",
+    "Vallás nélküli",
+    "Ateista",
+    "Agnosztikus",
+    "Nincs információ"
    ]
   }
  },
@@ -306,6 +356,7 @@
   "ro": "Aceste hărți au fost create folosind datele recensământului din România din 2021, disponibile pe <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">pagina rezultatelor definitive de pe site-ul recensământului (recensamantromania.ro)</a>.",
   "bg": "Тези карти са създадени с данни от преброяването на населението в Румъния през 2021 г., достъпни на <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">страницата с окончателните резултати на сайта на преброяването (recensamantromania.ro)</a>.",
   "mk": "Овие карти се изработени со податоци од романскиот попис од 2021 година, достапни на <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">страницата со конечни резултати на веб-местото на пописот (recensamantromania.ro)</a>.",
-  "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi rumun i vitit 2021, të disponueshme në <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">faqen e rezultateve përfundimtare të regjistrimit (recensamantromania.ro)</a>."
+  "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi rumun i vitit 2021, të disponueshme në <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">faqen e rezultateve përfundimtare të regjistrimit (recensamantromania.ro)</a>.",
+  "hu": "A térképek a 2021-es romániai népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://www.recensamantromania.ro/rezultate-rpl-2021/rezultate-definitive/\" target=\"_blank\" rel=\"noopener noreferrer\">a népszámlálás honlapjának végleges eredményeket közlő oldalán (recensamantromania.ro)</a>."
  }
 }
