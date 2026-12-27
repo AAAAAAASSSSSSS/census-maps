@@ -459,12 +459,12 @@ async function loadMulti(){
   const sx=Math.max(x1-x0,.5),sy=Math.max((y1-y0)/Math.cos(((y0+y1)/2)*Math.PI/180),.5);
   VIEW._m={longitude:(x0+x1)/2-sx*.1,latitude:(y0+y1)/2,zoom:Math.max(4,Math.min(8,Math.log2(Math.min(innerWidth*360/(512*sx),innerHeight*360/(512*sy)))-.6))};HT._m=Math.max(...MS.sel.map(c=>HT[c]||150000));
   return {MD,Mm}}
-async function enterMulti(){
+async function enterMulti(stay){ /* stay: only the level changed, so the camera is left where it is */
   $('ld').textContent=t('loading');$('ld').style.display='block';let R;
   try{R=await loadMulti()}catch(err){console.error(err);$('ld').textContent=t('load_err');setTimeout(()=>$('ld').style.display='none',6000);return}
   $('ld').style.display='none';
   const i=DS.findIndex(x=>x.id==='m'&&x.country==='_m');if(i>=0)DS.splice(i,1);DS.push(R.MD);
-  S.cty='_m';S.cen='m';S.ds='m';S.sel=null;S.g={eth:0,rel:0};S.sc='lin';S.q='';applyMeta(R.Mm);render(true)}
+  S.cty='_m';S.cen='m';S.ds='m';S.sel=null;S.g={eth:0,rel:0};S.sc='lin';S.q='';applyMeta(R.Mm);render(!stay)}
 async function goSingle(c){
   const cn=(S.cty!=='_m'&&c===S.cty&&S.cen)||lastCen(c);S.cty=c;S.cen=cn;S.ds=S.ds&&DS.find(x=>x.id===S.ds&&x.country===c&&x.census===cn)?S.ds:firstDs(c,cn);S.g={eth:0,rel:0};S.sel=null;S.sc='lin';
   $('ld').textContent=t('loading');$('ld').style.display='block';
@@ -511,7 +511,7 @@ $('panel').onclick=async e=>{
   const b=e.target.closest('[data-a]');if(!b||b.tagName==='SELECT')return;const a=b.dataset.a,k=b.dataset.k;
   if(a==='dd'){b.closest('.dd').classList.toggle('open');return}
   if(a==='multi')return openBox();
-  if(a==='mcen'||a==='mds'){const[c,v]=k.split('|');if(a==='mcen'){MS.cen[c]=v;MS.ds[c]=firstDs(c,v)}else MS.ds[c]=v;return enterMulti()}
+  if(a==='mcen'||a==='mds'){const[c,v]=k.split('|');if(a==='mcen'){MS.cen[c]=v;MS.ds[c]=firstDs(c,v)}else MS.ds[c]=v;return enterMulti(a==='mds')}
   if(a==='min'){S.min=!S.min;render(false);if($('tw'))$('tw').scrollTop=S.tws||0;return}
   if(a==='list'){S.list=!S.list;return render(false)}
   if(a==='seltool'){S.selOn=!S.selOn;if(!S.selOn)S.sel=null;return render(false)}
@@ -522,7 +522,7 @@ $('panel').onclick=async e=>{
   if(a==='cty'||a==='cen'||a==='ds'){const sig=S.cty+S.cen+S.ds;$('ld').textContent=t('loading');$('ld').style.display='block';
     try{await load()}catch(err){console.error(err);$('ld').textContent=t('load_err');setTimeout(()=>$('ld').style.display='none',6000);return}
     $('ld').style.display='none';if(sig!==S.cty+S.cen+S.ds)return}
-  render(!['sc','cm','d','sh'].includes(a));if(a==='d')tilt()};
+  render(!['ds','sc','cm','d','sh'].includes(a)); /* changing the administrative level never moves the camera */if(a==='d')tilt()};
 $('panel').oninput=e=>{if(e.target.id==='q'){S.q=e.target.value;fillTable()}};
 $('panel').onchange=e=>{if(e.target.dataset.a==='grp'){S.g[dm().id]=+e.target.value;render(false)}};
 $('warn').onclick=e=>{if(e.target.closest('[data-a="notr_back"]')){S.cty=S.cen=S.ds=null;S.sel=null;S.selOn=false;render(true)}};

@@ -1,27 +1,22 @@
 #!/usr/bin/env python3
-"""Greece 2021 census -> data/gr/2021/*.json (numpy + openpyxl only).
+"""Greece 2021: municipalities, regional units, regions and country -> data/gr/2021 (numpy + openpyxl only).
 
-Inputs (put them in raw/ or give the paths):
-  A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx   ELSTAT table "Γ01 - permanent population by sex and age group", from the whole country down to settlements
-  greece_qpkg.gpkg                          OpenStreetMap municipalities (QuickOSM: boundary=administrative, admin_level=7, Greece): the 332 municipalities of the 2019 reform
-  geoBoundaries-GRC-ADM3.geojson            only used for the Mount Athos polygon (it is not a level-7 municipality in OSM)
-  tools/gr_names.json                       census code -> English name of the municipality
+Run AFTER build-gr-communities-2021.py. Every level here is made by joining the community shapes of communities.json,
+so there is no other source of borders.
 
-Usage:  python3 tools/build-gr-2021.py [xlsx] [osm.gpkg] [geoBoundaries.geojson]
+Inputs:  A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx (ELSTAT), data/gr/2021/communities.json,
+         tools/gr_names.json (census code -> English name of the municipality)
+Usage:   python3 tools/build-gr-2021.py [xlsx]   then  python3 tools/build-lite.py
 Greece has no ethnicity or religion question, so every area has population only (e = r = null).
 """
-import sys, os, re, json, struct, sqlite3, unicodedata, difflib, collections
+import sys, os, re, json, collections
 import numpy as np, openpyxl
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from elot import elot
 from topo_lite import union, topology, shoelace
 
-HERE = os.path.dirname(os.path.abspath(__file__))
 xlsx = sys.argv[1] if len(sys.argv) > 1 else 'raw/A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx'
-osm = sys.argv[2] if len(sys.argv) > 2 else 'raw/greece_qpkg.gpkg'
-gjs = sys.argv[3] if len(sys.argv) > 3 else 'raw/geoBoundaries-GRC-ADM3.geojson'
-OUT = os.path.join(HERE, '..', 'data', 'gr', '2021'); os.makedirs(OUT, exist_ok=True)
-TOL, TOL_UP = 3, 6                                                        # simplification tolerance in grid units (1 unit = 1e-4 degrees, about 10 m): municipalities, merged levels
+OUT = os.path.join(HERE, '..', 'data', 'gr', '2021')
 
 # ---------------------------------------------------------------- census table
 rows = [r for r in list(openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(values_only=True))[6:] if r[0] is not None]
@@ -39,116 +34,77 @@ RU = {'11101': 'Rhodope', '11102': 'Drama', '11103': 'Evros', '11104': 'Thasos',
       '46261': 'Kalymnos', '46262': 'Karpathos-Kasos', '46263': 'Kea-Kythnos', '46264': 'Kos', '46265': 'Milos', '46266': 'Mykonos', '46267': 'Naxos', '46268': 'Paros', '46269': 'Rhodes', '46270': 'Tinos',
       '47171': 'Heraklion', '47172': 'Lasithi', '47173': 'Rethymno', '47174': 'Chania'}
 assert {c for c, _, _ in lvl[4]} == set(RU) and {c for c, _, _ in lvl[3]} == set(PERI)
-
-
-# ---------------------------------------------------------------- municipality polygons (OpenStreetMap) <-> census municipalities
-def hdr(b): return 8 + [0, 32, 48, 48, 64][(b[3] >> 1) & 7]
-def rd(b, o):
-    e = '<' if b[o] == 1 else '>'; t = struct.unpack_from(e + 'I', b, o + 1)[0]; o += 5
-    if t in (6, 7, 12):
-        n = struct.unpack_from(e + 'I', b, o)[0]; o += 4; res = []
-        for _ in range(n): r, o = rd(b, o); res += r
-        return res, o
-    if t == 3:
-        nr = struct.unpack_from(e + 'I', b, o)[0]; o += 4; rings = []
-        for _ in range(nr):
-            n = struct.unpack_from(e + 'I', b, o)[0]; o += 4
-            rings.append(np.frombuffer(b, dtype=e + 'f8', count=n * 2, offset=o).reshape(n, 2).astype(float)); o += n * 16
-        return [rings], o
-    raise SystemExit(f'geometry type {t} not supported')
-con = sqlite3.connect(osm); con.row_factory = sqlite3.Row
-tbl = con.execute("select table_name from gpkg_contents where data_type='features'").fetchone()[0]
-O = []
-for r in con.execute(f'select * from "{tbl}"'):
-    d = dict(r); g = d['geom']; O.append(dict(name=d['name'], pop=d.get('population'), polys=rd(g, hdr(g))[0]))
-muni = [(c, n.replace('ΔΗΜΟΣ ', '').replace('(ΑΥΤΟΔΙΟΙΚΗΤΟ)', '').strip(), p) for c, n, p in lvl[5]]
-def nz(s):                                                                # tolerant spelling: accents, final sigma, eta/iota/upsilon, omega/omicron, ai/e
-    s = unicodedata.normalize('NFD', s.lower()); s = ''.join(c for c in s if not unicodedata.combining(c))
-    s = re.sub(r'[^α-ως]', '', s.replace('δημος', '').replace('(αυτοδιοικητο)', '').replace('ς', 'σ'))
-    for a_, b_ in [('ει', 'ι'), ('οι', 'ι'), ('υι', 'ι'), ('η', 'ι'), ('υ', 'ι'), ('ω', 'ο'), ('αι', 'ε')]: s = s.replace(a_, b_)
-    return s
-MANUAL = {'3514604': 'Δήμος Ηρακλείου Αττικής'}                          # two municipalities are called Irakleiou: this one is in Attica
-assign, used = {}, set()
-for c, nm in MANUAL.items(): i = [k for k, o in enumerate(O) if o['name'] == nm][0]; assign[c] = i; used.add(i)
-cand = sorted(((difflib.SequenceMatcher(None, nz(n), nz(o['name'])).ratio(), c, i) for c, n, p in muni if c not in assign for i, o in enumerate(O) if i not in used), reverse=True)
-for sc, c, i in cand:
-    if sc >= 0.75 and c not in assign and i not in used: assign[c] = i; used.add(i)
-ATHOS = '1129901'
-missing = [c for c, n, p in muni if c not in assign]
-assert missing == [ATHOS], missing                                       # only Mount Athos has no OSM level-7 polygon
-assert len(used) == len(O) == 332
-for c, n, p in muni:                                                      # sanity: OSM's own population tag should be in the same range as the census
-    if c in assign and O[assign[c]]['pop']:
-        try: q = int(O[assign[c]]['pop'])
-        except ValueError: continue
-        if not .5 < q / p < 2: print('check population of', c, n, p, q)
+PERI_G = dict(zip(PERI, ['Ανατολική Μακεδονία και Θράκη', 'Κεντρική Μακεδονία', 'Δυτική Μακεδονία', 'Ήπειρος', 'Θεσσαλία', 'Στερεά Ελλάδα', 'Ιόνια Νησιά', 'Δυτική Ελλάδα', 'Πελοπόννησος', 'Αττική', 'Βόρειο Αιγαίο', 'Νότιο Αιγαίο', 'Κρήτη']))
+RU_G = dict(zip(RU, """Ροδόπη|Δράμα|Έβρος|Θάσος|Καβάλα|Ξάνθη|Θεσσαλονίκη|Ημαθία|Κιλκίς|Πέλλα|Πιερία|Σέρρες|Χαλκιδική|Άγιον Όρος|Κοζάνη|Γρεβενά|Καστοριά|Φλώρινα|Ιωάννινα|Άρτα|Θεσπρωτία|Πρέβεζα|Λάρισα|Καρδίτσα|Μαγνησία|Σποράδες|Τρίκαλα|Φθιώτιδα|Βοιωτία|Εύβοια|Ευρυτανία|Φωκίδα|Κέρκυρα|Ζάκυνθος|Ιθάκη|Κεφαλληνία|Λευκάδα|Αχαΐα|Αιτωλοακαρνανία|Ηλεία|Αρκαδία|Αργολίδα|Κορινθία|Λακωνία|Μεσσηνία|Κεντρικός Τομέας Αθηνών|Βόρειος Τομέας Αθηνών|Δυτικός Τομέας Αθηνών|Νότιος Τομέας Αθηνών|Ανατολική Αττική|Δυτική Αττική|Πειραιάς|Νήσοι|Λέσβος|Ικαρία|Λήμνος|Σάμος|Χίος|Σύρος|Άνδρος|Θήρα|Κάλυμνος|Κάρπαθος-Κάσος|Κέα-Κύθνος|Κως|Μήλος|Μύκονος|Νάξος|Πάρος|Ρόδος|Τήνος|Ηράκλειο|Λασίθι|Ρέθυμνο|Χανιά""".split('|')))
+assert len(RU_G) == len(RU) == 75 and len(PERI_G) == 13
 NAMES = json.load(open(os.path.join(HERE, 'gr_names.json'), encoding='utf-8'))
-cname = {c: NAMES[c] for c, n, p in muni}; assert len(set(cname.values())) == len(cname)
+muni = [(c, NAMES[c], p) for c, n, p in lvl[5]]
+assert len({n for c, n, p in muni}) == len(muni)
 
 # settlements (level 8) -> by municipality (first 7 digits of the code)
 ART = re.compile(r',\s*(ο|η|το|οι|τα|αι)(?=\s|\)|$)')                   # "Κομοτηνή,η" = the article of the name, also inside "Α,η - Β,ο" and "Α,το (Β,η)"
-def sname(s): return elot(re.sub(r'\s+', ' ', ART.sub('', s)).strip())
+clean = lambda s: re.sub(r'\s+', ' ', ART.sub('', s)).strip()
 setl = collections.defaultdict(list)
-for c, n, p in lvl[8]: setl[c[:7]].append({'n': sname(n), 'p': p, 'e': None, 'r': None})
+for c, n, p in lvl[8]: setl[c[:7]].append({'n': elot(clean(n)), 'ng': clean(n), 'p': p, 'e': None, 'r': None})
 srt = lambda L: sorted(L, key=lambda x: x['n'])
-pop_c = {c: p for c, n, p in muni}
+row = lambda n, ng, p: {'n': n, 'ng': ng, 'p': p, 'e': None, 'r': None}
 
-# ---------------------------------------------------------------- geometry
-ga = json.load(open(gjs, encoding='utf-8'))
-athos = [f for f in ga['features'] if f['properties']['shapeName'] == 'Mount Anthos'][0]['geometry']
-polys = {c: [[np.array(r, float) for r in p] for p in o['polys']] if False else o['polys'] for c, i in assign.items() for o in [O[i]]}
-P = [athos['coordinates']] if athos['type'] == 'Polygon' else athos['coordinates']
-polys[ATHOS] = [[np.array(r, float) for r in p] for p in P]
-codes = sorted(polys)
-allp = np.vstack([r for c in codes for p in polys[c] for r in p])
-uniq, inv = np.unique(np.round(allp, 7), axis=0, return_inverse=True); inv = inv.reshape(-1)
-pos = 0; P2 = {}
-for c in codes:
+# ---------------------------------------------------------------- community shapes (integer grid positions, so nothing moves)
+T = json.load(open(os.path.join(OUT, 'communities.json'), encoding='utf-8'))
+scale, shift = np.array(T['transform']['scale']), np.array(T['transform']['translate'])
+arcs = [np.cumsum(np.array(a), axis=0) for a in T['arcs']]
+def ring(refs):
     out = []
-    for p in polys[c]:
+    for i in refs:
+        a = arcs[i] if i >= 0 else arcs[~i][::-1]
+        out += a.tolist() if not out else a[1:].tolist()
+    return out
+G = T['objects']['u']['geometries']
+geo = [[[ring(r) for r in p] for p in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']])] for g in G]
+flat = np.array([v for F in geo for p in F for r in p for v in r])
+uniq, inv = np.unique(flat, axis=0, return_inverse=True); inv = inv.reshape(-1)
+LL = uniq * scale + shift
+pos = 0; shapes = collections.defaultdict(list); mun_g = {}               # municipality name -> polygons of its communities
+for g, F in zip(G, geo):
+    name = g['properties']['j']; mun_g[name] = g['properties']['jg']
+    for p in F:
         rings = []
-        for k, r in enumerate(p):
-            ids = inv[pos:pos + len(r)]; pos += len(r)
-            if ids[0] != ids[-1]: ids = np.append(ids, ids[0])
-            a_ = shoelace(uniq[ids])
-            if (k == 0 and a_ < 0) or (k > 0 and a_ > 0): ids = ids[::-1]
-            rings.append(ids)
-        out.append(dict(rings=rings))
-    P2[c] = out
-FILL = 5e-4                                                               # deg2 (about 4 km2): smaller holes in the merged levels are gaps between neighbouring polygons, not lakes
-bbox = [round(float(uniq[:, 0].min()) - .01, 3), round(float(uniq[:, 1].min()) - .01, 3), round(float(uniq[:, 0].max()) + .01, 3), round(float(uniq[:, 1].max()) + .01, 3)]
-LL = np.round(uniq, 7)
+        for r in p: rings.append(inv[pos:pos + len(r)]); pos += len(r)
+        shapes[name].append(dict(rings=rings))
+assert set(shapes) == {n for c, n, p in muni}, set(shapes) ^ {n for c, n, p in muni}
+EDGES = collections.Counter((int(a), int(b)) for L in shapes.values() for q in L for r in q['rings'] for a, b in zip(r[:-1], r[1:]))
 
-# ---------------------------------------------------------------- features
-def drop_islets(parts, min_deg2=1e-5):                                    # merged levels: skip rocks smaller than about 0.1 km2 (the municipality level keeps everything)
-    keep = [q for q in parts if abs(shoelace(uniq[q[0]])) >= min_deg2]
-    return keep or [max(parts, key=lambda q: abs(shoelace(uniq[q[0]])))]
-ru_of = lambda c: c[:5]; pe_of = lambda c: c[:3]
-mprops, mgeo = [], []
-byru = collections.defaultdict(list); byper = collections.defaultdict(list)
-for c in codes:
-    mprops.append({'n': cname[c], 'j': RU[ru_of(c)], 'p': pop_c[c], 'e': None, 'r': None, 'b': srt(setl[c])})
-    mgeo.append([q['rings'] for q in P2[c]])
-    byru[ru_of(c)] += P2[c]; byper[pe_of(c)] += P2[c]
-rprops = []; rgeo = []
-for c, n, p in lvl[4]:
-    members = [(cc, nn, pp) for cc, nn, pp in muni if ru_of(cc) == c]
-    rprops.append({'n': RU[c], 'j': PERI[c[:3]], 'p': p, 'e': None, 'r': None, 'b': srt([{'n': cname[cc], 'p': pp, 'e': None, 'r': None} for cc, nn, pp in members])})
-    rgeo.append(drop_islets(union(byru[c], uniq, FILL)))
-pprops = []; pgeo = []
-for c, n, p in lvl[3]:
-    pprops.append({'n': PERI[c], 'p': p, 'e': None, 'r': None, 'b': srt([{'n': RU[cc], 'p': pp, 'e': None, 'r': None} for cc, nn, pp in lvl[4] if cc[:3] == c])})
-    pgeo.append(drop_islets(union(byper[c], uniq, FILL)))
-allm = [q for Pq in byper.values() for q in Pq]
-cprops = [{'n': 'Greece', 'p': country_p, 'e': None, 'r': None, 'b': srt([{'n': PERI[c], 'p': p, 'e': None, 'r': None} for c, n, p in lvl[3]])}]
-cgeo = [drop_islets(union(allm, uniq, FILL))]
+# ---------------------------------------------------------------- joining
+GAP = 5e-4                                                                # deg2 (about 4 km2)
+def join(plist):
+    """Union of the community polygons. A small hole is filled only when no community lies on its other side (a gap between
+    neighbouring polygons of the source); a hole with a neighbour inside it (an enclave) is always kept."""
+    own = collections.Counter((int(a), int(b)) for q in plist for r in q['rings'] for a, b in zip(r[:-1], r[1:]))
+    def gap(h):
+        outside = sum(EDGES[(int(b), int(a))] - own[(int(b), int(a))] > 0 for a, b in zip(h[:-1], h[1:]))
+        return outside == 0 and abs(shoelace(LL[h])) < GAP
+    return [[p[0]] + [h for h in p[1:] if not gap(h)] for p in union(plist, LL, 0.0)]
+def drop_islets(parts, min_deg2=1e-5):                                    # regional units and above: skip rocks smaller than about 0.1 km2
+    keep = [q for q in parts if abs(shoelace(LL[q[0]])) >= min_deg2]
+    return keep or [max(parts, key=lambda q: abs(shoelace(LL[q[0]])))]
 
-for nm, geo in (('regional units', rgeo), ('peripheries', pgeo), ('country', cgeo)):
-    print(nm, 'parts:', collections.Counter(len(x) for x in geo).most_common(6), 'holes:', sum(len(p) - 1 for x in geo for p in x))
-W = lambda f, t: json.dump(t, open(os.path.join(OUT, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-W('municipalities.json', topology(mgeo, mprops, bbox, LL, tol=TOL))
-W('regional-units.json', topology(rgeo, rprops, bbox, LL, tol=TOL_UP))
-W('peripheries.json', topology(pgeo, pprops, bbox, LL, tol=TOL_UP))
-W('country.json', topology(cgeo, cprops, bbox, LL, tol=TOL_UP))
-import runpy; runpy.run_path(os.path.join(HERE, 'fix_athos.py'))     # detailed Mount Athos, Aristotelis cut to it
-print(len(mprops), 'municipality shapes;', sum(x['p'] for x in mprops), 'people in municipalities;', country_p, 'in the country')
+mprops, mgeo, byru, byper = [], [], collections.defaultdict(list), collections.defaultdict(list)
+for c, n, p in muni:
+    mprops.append({'n': n, 'ng': mun_g[n], 'j': RU[c[:5]], 'jg': RU_G[c[:5]], 'p': p, 'e': None, 'r': None, 'b': srt(setl[c])})
+    mgeo.append(join(shapes[n])); byru[c[:5]] += shapes[n]; byper[c[:3]] += shapes[n]
+rprops, rgeo = [], []
+for c, _, p in lvl[4]:
+    rprops.append({'n': RU[c], 'ng': RU_G[c], 'j': PERI[c[:3]], 'jg': PERI_G[c[:3]], 'p': p, 'e': None, 'r': None,
+                   'b': srt([row(n, mun_g[n], pp) for cc, n, pp in muni if cc[:5] == c])})
+    rgeo.append(drop_islets(join(byru[c])))
+pprops, pgeo = [], []
+for c, _, p in lvl[3]:
+    pprops.append({'n': PERI[c], 'ng': PERI_G[c], 'p': p, 'e': None, 'r': None, 'b': srt([row(RU[cc], RU_G[cc], pp) for cc, _, pp in lvl[4] if cc[:3] == c])})
+    pgeo.append(drop_islets(join(byper[c])))
+cprops = [{'n': 'Greece', 'ng': 'Ελλάδα', 'p': country_p, 'e': None, 'r': None, 'b': srt([row(PERI[c], PERI_G[c], p) for c, _, p in lvl[3]])}]
+cgeo = [drop_islets(join([q for L in shapes.values() for q in L]))]
+
+for f, g, props in (('municipalities.json', mgeo, mprops), ('regional-units.json', rgeo, rprops), ('peripheries.json', pgeo, pprops), ('country.json', cgeo, cprops)):
+    json.dump(topology(g, props, T['bbox'], LL), open(os.path.join(OUT, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    print(f, len(props), 'areas;', sum(len(x) for x in g), 'pieces;', sum(len(p) - 1 for x in g for p in x), 'holes')
+print(sum(x['p'] for x in mprops), 'people in municipalities;', country_p, 'in the country')

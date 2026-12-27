@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Greece 2021: the Communities level and the Greek place names (numpy + openpyxl only). Run AFTER build-gr-2021.py.
+"""Greece 2021: the Communities level, the source of every Greek border (numpy + openpyxl only). Run BEFORE build-gr-2021.py.
 
 Inputs:  A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx (ELSTAT) and Municipal_Communities_Dimotikés_Koinótites_Greece_2021.geojson
          (property KAL2022 = the last 8 digits of the census code of a community).
-Usage:   python3 tools/build-gr-communities-2021.py [xlsx] [geojson]   then  python3 tools/build-lite.py
-Writes communities.json and adds the Greek names (ng = area, jg = parent) to the other four Greek files; their shapes are not touched.
+Usage:   python3 tools/build-gr-communities-2021.py [xlsx] [geojson]   then build-gr-2021.py and build-lite.py
+Writes communities.json.
 """
-import sys, os, re, json, ast, unicodedata, difflib, collections
+import sys, os, re, json, unicodedata, difflib, collections
 import numpy as np, openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from elot import elot
@@ -14,9 +14,6 @@ from topo_lite import topology, shoelace
 OUT = os.path.join(HERE, '..', 'data', 'gr', '2021')
 xlsx = sys.argv[1] if len(sys.argv) > 1 else 'raw/A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx'
 gjs = sys.argv[2] if len(sys.argv) > 2 else 'raw/Municipal_Communities_Dimotikés_Koinótites_Greece_2021.geojson'
-# English names of regions / regional units: the ones build-gr-2021.py uses
-src = ast.parse(open(os.path.join(HERE, 'build-gr-2021.py'), encoding='utf-8').read())
-EN = {a.targets[0].id: ast.literal_eval(a.value) for a in src.body if isinstance(a, ast.Assign) and getattr(a.targets[0], 'id', '') in ('PERI', 'RU')}
 NAMES = json.load(open(os.path.join(HERE, 'gr_names.json'), encoding='utf-8'))
 rows = [r for r in list(openpyxl.load_workbook(xlsx, read_only=True).active.iter_rows(values_only=True))[6:] if r[0] is not None]
 lvl = collections.defaultdict(list)
@@ -48,10 +45,6 @@ def accent(s):
     return re.sub(r'[^\W\d_]+', f, s)
 mun_g = {c: accent(n.replace('ΔΗΜΟΣ ', '').replace('(ΑΥΤΟΔΙΟΙΚΗΤΟ)', '').strip()) for c, n, p in lvl[5]}
 mun_g['1129901'] = 'Άγιον Όρος'
-PERI_G = dict(zip(EN['PERI'], ['Ανατολική Μακεδονία και Θράκη', 'Κεντρική Μακεδονία', 'Δυτική Μακεδονία', 'Ήπειρος', 'Θεσσαλία', 'Στερεά Ελλάδα', 'Ιόνια Νησιά', 'Δυτική Ελλάδα', 'Πελοπόννησος', 'Αττική', 'Βόρειο Αιγαίο', 'Νότιο Αιγαίο', 'Κρήτη']))
-RU_G = dict(zip(EN['RU'], """Ροδόπη|Δράμα|Έβρος|Θάσος|Καβάλα|Ξάνθη|Θεσσαλονίκη|Ημαθία|Κιλκίς|Πέλλα|Πιερία|Σέρρες|Χαλκιδική|Άγιον Όρος|Κοζάνη|Γρεβενά|Καστοριά|Φλώρινα|Ιωάννινα|Άρτα|Θεσπρωτία|Πρέβεζα|Λάρισα|Καρδίτσα|Μαγνησία|Σποράδες|Τρίκαλα|Φθιώτιδα|Βοιωτία|Εύβοια|Ευρυτανία|Φωκίδα|Κέρκυρα|Ζάκυνθος|Ιθάκη|Κεφαλληνία|Λευκάδα|Αχαΐα|Αιτωλοακαρνανία|Ηλεία|Αρκαδία|Αργολίδα|Κορινθία|Λακωνία|Μεσσηνία|Κεντρικός Τομέας Αθηνών|Βόρειος Τομέας Αθηνών|Δυτικός Τομέας Αθηνών|Νότιος Τομέας Αθηνών|Ανατολική Αττική|Δυτική Αττική|Πειραιάς|Νήσοι|Λέσβος|Ικαρία|Λήμνος|Σάμος|Χίος|Σύρος|Άνδρος|Θήρα|Κάλυμνος|Κάρπαθος-Κάσος|Κέα-Κύθνος|Κως|Μήλος|Μύκονος|Νάξος|Πάρος|Ρόδος|Τήνος|Ηράκλειο|Λασίθι|Ρέθυμνο|Χανιά""".split('|')))
-assert len(RU_G) == len(EN['RU']) == 75 and len(PERI_G) == 13
-
 # ---- settlements by community, communities
 setl = collections.defaultdict(list)
 for c, n, p in lvl[8]: setl[c[:11]].append({'n': elot(clean(n)), 'ng': clean(n), 'p': p, 'e': None, 'r': None})
@@ -90,21 +83,10 @@ for g in geo:
             P.append(v)
         F.append(P)
     ids.append(F)
-load = lambda f: json.load(open(os.path.join(OUT, f), encoding='utf-8'))
+bbox = [round(float(uniq[:, 0].min()) - .01, 3), round(float(uniq[:, 1].min()) - .01, 3), round(float(uniq[:, 0].max()) + .01, 3), round(float(uniq[:, 1].max()) + .01, 3)]
+os.makedirs(OUT, exist_ok=True)
 def W(f, t): json.dump(t, open(os.path.join(OUT, f), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-W('communities.json', topology(ids, props, load('municipalities.json')['bbox'], uniq, tol=3))
+W('communities.json', topology(ids, props, bbox, uniq, tol=3))
 
-# ---- Greek names in the existing files
-mun_by = {NAMES[c]: mun_g[c] for c, n, p in lvl[5]}
-ru_by = {EN['RU'][c]: RU_G[c] for c in EN['RU']}; pe_by = {EN['PERI'][c]: PERI_G[c] for c in EN['PERI']}
-st_by = {(NAMES[c[:7]], s['n'], s['p']): s['ng'] for c, L in setl.items() for s in L}
-for f, own, parent, child in (('municipalities.json', mun_by, ru_by, None), ('regional-units.json', ru_by, pe_by, mun_by),
-                              ('peripheries.json', pe_by, {}, ru_by), ('country.json', {'Greece': 'Ελλάδα'}, {}, pe_by)):
-    T = load(f)
-    for x in T['objects']['u']['geometries']:
-        p = x['properties']; p['ng'] = own[p['n']]
-        if p.get('j'): p['jg'] = parent[p['j']]
-        for b in p.get('b', []): b['ng'] = child[b['n']] if child else st_by[(p['n'], b['n'], b['p'])]
-    W(f, T)
 print(len(props), 'communities;', sum(q['p'] for q in props), 'people; without figures:', [props[i]['n'] for i, q in enumerate(props) if 'u' in props[i]])
 print('words left without an accent:', sorted(left))
