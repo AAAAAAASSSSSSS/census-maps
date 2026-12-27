@@ -19,6 +19,7 @@ data/
   hu/2022/                 Hungary (municipalities, districts, counties, country)
   md/2024/                 Moldova (raions + country; Transnistria is unofficial data)
   bg/2021/                 Bulgaria (municipalities, oblasts, country)
+  gr/2021/                 Greece (communities, municipalities, regional units, regions, country; population only; English and Greek)
   al/2023/                 Albania (administrative units, municipalities, counties, country)
   mk/2021/                 North Macedonia (settlements, municipalities, country; English only)
 tools/
@@ -28,6 +29,8 @@ tools/
   build-md-2024.py         Moldova: census tables + shapes -> GeoJSON for pack.js
   build-bg-2021.py         Bulgaria: NSI tables + shapes -> GeoJSON for pack.js (also checks the romanisation of the names)
   build-al-2023.py         Albania: INSTAT tables + shapes -> GeoJSON for pack.js (shapes are matched to the 373 admin units here)
+  build-gr-2021.py         Greece: ELSTAT table + municipality shapes
+  build-gr-communities-2021.py  Greece: communities level + Greek names (run after build-gr-2021.py)
   build-lite.py          makes the light version of every data file
   fix_athos.py           puts the detailed Mount Athos (athos.geojson) into the Greece files and cuts Aristotelis to it
   build-mk-2021.py         North Macedonia: MakStat tables + settlement polygons -> GeoJSON for pack.js
@@ -42,6 +45,7 @@ Every dataset file is TopoJSON with one object named `u`. Each area has only the
 |---|---|
 | `n` | name |
 | `nb` | (optional) the name in Bulgarian, shown when the interface language is Bulgarian |
+| `ng`, `jg` | (optional) Greek name and Greek parent name |
 | `j` | parent region (finest level only); `jb` is its Bulgarian name |
 | `p` | total resident population |
 | `e` | array of ethnicity counts, same order as `names.eth` in `meta.json` |
