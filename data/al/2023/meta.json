@@ -102,6 +102,23 @@
     "Nincs nemzetisége",
     "Nem kíván válaszolni",
     "Nem elérhető"
+   ],
+   "el": [
+    "Αλβανοί",
+    "Έλληνες",
+    "Σλαβομακεδόνες",
+    "Μαυροβούνιοι",
+    "Αρουμάνοι (Βλάχοι)",
+    "Ρομά",
+    "Αιγύπτιοι",
+    "Βόσνιοι",
+    "Σέρβοι",
+    "Βούλγαροι",
+    "Μικτή εθνότητα",
+    "Άλλη εθνότητα",
+    "Χωρίς εθνότητα",
+    "Προτιμά να μην απαντήσει",
+    "Μη διαθέσιμο"
    ]
   },
   "rel": {
@@ -131,7 +148,7 @@
    ],
    "bg": [
     "Мюсюлманска",
-    "Мюсюлманска - бекташи",
+    "Мюсюлманска – бекташи",
     "Католическа",
     "Православна",
     "Евангелска (протестантска)",
@@ -176,6 +193,18 @@
     "Egyéb vallás",
     "Nem kíván válaszolni",
     "Nem elérhető"
+   ],
+   "el": [
+    "Μουσουλμάνοι",
+    "Μουσουλμάνοι – Μπεκτασήδες",
+    "Καθολικοί",
+    "Ορθόδοξοι",
+    "Ευαγγελικοί (Προτεστάντες)",
+    "Πιστοί (χωρίς προσδιορισμό δόγματος)",
+    "Άθεοι",
+    "Άλλη θρησκεία",
+    "Προτιμά να μην απαντήσει",
+    "Μη διαθέσιμο"
    ]
   }
  },
@@ -219,7 +248,8 @@
   "bg": "Тези карти са създадени с данни от преброяването на населението в Албания през 2023 г., достъпни в <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">статистическата база данни на Института по статистика (INSTAT) (databaza.instat.gov.al)</a>.<br>Данните за етническата принадлежност и вероизповеданието са публикувани само за областите и за страната като цяло.<br>Отговорът на въпросите за етническата принадлежност и вероизповеданието е бил доброволен. „Предпочита да не отговори“ и „Няма данни“ са включени в дяловете и не се броят при определяне на мнозинството.",
   "mk": "Овие карти се изработени со податоци од албанскиот попис од 2023 година, достапни во <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">статистичката база на Институтот за статистика (INSTAT) (databaza.instat.gov.al)</a>.<br>Податоците за етничка припадност и вероисповед се објавени само за областите и за државата.<br>Одговарањето на прашањата за етничка припадност и вероисповед било доброволно. „Претпочита да не одговори“ и „Не е достапно“ се вклучени во уделите и не се бројат при определување на мнозинството.",
   "sq": "Këto harta janë krijuar me të dhëna nga Censi 2023 i Shqipërisë, të disponueshme në <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">bazën e të dhënave statistikore të Institutit të Statistikave (INSTAT) (databaza.instat.gov.al)</a>.<br>Përkatësia etnike dhe feja janë publikuar vetëm për qarqet dhe për shtetin.<br>Përgjigjja për pyetjet mbi përkatësinë etnike dhe fenë ishte vullnetare. “Preferon të mos përgjigjet” dhe “Nuk disponohet” përfshihen në pjesët dhe nuk llogariten kur përcaktohet shumica.",
-  "hu": "A térképek a 2023-as albániai népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">a Statisztikai Intézet (INSTAT) adatbázisában (databaza.instat.gov.al)</a>.<br>A nemzetiségi és vallási adatokat csak megyei és országos szinten tették közzé.<br>A nemzetiségi és vallási kérdésekre a válaszadás önkéntes volt. A „Nem kíván válaszolni” és a „Nem elérhető” beleszámít az arányokba, de a többség meghatározásakor nem."
+  "hu": "A térképek a 2023-as albániai népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">a Statisztikai Intézet (INSTAT) adatbázisában (databaza.instat.gov.al)</a>.<br>A nemzetiségi és vallási adatokat csak megyei és országos szinten tették közzé.<br>A nemzetiségi és vallási kérdésekre a válaszadás önkéntes volt. A „Nem kíván válaszolni” és a „Nem elérhető” beleszámít az arányokba, de a többség meghatározásakor nem.",
+  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της απογραφής 2023 της Αλβανίας, που διατίθενται στη <a href=\"https://databaza.instat.gov.al:8083/pxweb/sq/DST\" target=\"_blank\" rel=\"noopener noreferrer\">στατιστική βάση δεδομένων του Ινστιτούτου Στατιστικής (INSTAT) (databaza.instat.gov.al)</a>.<br>Τα στοιχεία για την εθνότητα και τη θρησκεία δημοσιεύτηκαν μόνο για τις κομητείες και τη χώρα.<br>Η απάντηση στις ερωτήσεις για την εθνότητα και τη θρησκεία ήταν προαιρετική. Τα «Προτιμά να μην απαντήσει» και «Μη διαθέσιμο» περιλαμβάνονται στα ποσοστά και δεν υπολογίζονται κατά την επιλογή της πλειοψηφίας."
  },
  "ethNote": {
   "en": "Ethnicity is published only for counties. “Not available” (5.6% of residents, 26% in Berat county) and “Prefer not to answer” are included in the shares, so the shares of the named groups are lower than they would be among the people who answered.",
@@ -227,6 +257,7 @@
   "bg": "Етническата принадлежност е публикувана само за областите. „Няма данни“ (5,6% от жителите, 26% в област Берат) и „Предпочита да не отговори“ са включени в дяловете, затова дяловете на посочените групи са по-ниски, отколкото биха били сред отговорилите.",
   "mk": "Етничката припадност е објавена само за областите. „Не е достапно“ (5,6% од жителите, 26% во областа Берат) и „Претпочита да не одговори“ се вклучени во уделите, па уделите на именуваните групи се пониски отколку меѓу лицата што одговориле.",
   "sq": "Përkatësia etnike është publikuar vetëm për qarqet. “Nuk disponohet” (5,6% e banorëve, 26% në qarkun Berat) dhe “Preferon të mos përgjigjet” përfshihen në pjesët, prandaj pjesët e grupeve të emërtuara janë më të ulëta se ndër personat që u përgjigjën.",
-  "hu": "A nemzetiségi adatokat csak megyei szinten tették közzé. A „Nem elérhető” (a lakosok 5,6%-a, Berat megyében 26%) és a „Nem kíván válaszolni” beleszámít az arányokba, ezért a megnevezett csoportok aránya alacsonyabb, mint a válaszadók körében lenne."
+  "hu": "A nemzetiségi adatokat csak megyei szinten tették közzé. A „Nem elérhető” (a lakosok 5,6%-a, Berat megyében 26%) és a „Nem kíván válaszolni” beleszámít az arányokba, ezért a megnevezett csoportok aránya alacsonyabb, mint a válaszadók körében lenne.",
+  "el": "Η εθνότητα δημοσιεύεται μόνο για τις κομητείες. Τα «Μη διαθέσιμο» (5,6% των κατοίκων, 26% στην κομητεία Μπεράτ) και «Προτιμά να μην απαντήσει» περιλαμβάνονται στα ποσοστά, επομένως τα ποσοστά των κατονομαζόμενων ομάδων είναι χαμηλότερα από όσα θα ήταν μεταξύ όσων απάντησαν."
  }
 }
