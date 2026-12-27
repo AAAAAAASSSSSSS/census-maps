@@ -171,6 +171,12 @@ T.el={title:'Χάρτες απογραφών',rights:'© 2026 AAAAAAASSSSSSS, μ
   shn_pct:'Οι ζώνες είναι σταθερά ποσοστά του τοπικού πληθυσμού.',shn_cnt:'Οι ζώνες είναι σταθερά ποσοστά της χρωματικής κλίμακας· η υψηλότερη τιμή του χάρτη είναι 100%.',
   lbl_sc:'Κλίμακα:',tf_sqrt:'Το χρώμα αυξάνεται με την τετραγωνική ρίζα της τιμής, ώστε οι μικρότεροι τόποι να παραμένουν ορατοί.',tf_lin:'Το χρώμα είναι ευθέως ανάλογο με την τιμή.',
   q_sw:'Εναλλαγή μεταξύ βασικών και λεπτομερών χαρτών',q_th:'Εναλλαγή μεταξύ φωτεινού και σκοτεινού θέματος',mode_b:'Βασικός',mode_d:'Λεπτομερής'};
+Object.assign(T.el,{'col_county_ro-communes':'Κομητεία',col_county_mk:'Δήμος','col_county_al-units':'Δήμος','col_county_al-municipalities':'Κομητεία','col_county_hu-settlements':'Επαρχία','col_county_hu-districts':'Κομητεία'});
+Object.assign(T.ro,{'col_county_gr-municipalities':'Unitate regională','col_county_gr-communities':'Municipalitate','col_county_gr-regional-units':'Regiune'});
+Object.assign(T.bg,{'col_county_gr-municipalities':'Регионална единица','col_county_gr-communities':'Община','col_county_gr-regional-units':'Регион'});
+Object.assign(T.mk,{'col_county_gr-communities':'Општина'});
+Object.assign(T.sq,{'col_county_gr-communities':'Bashkia'});
+Object.assign(T.hu,{'col_county_gr-communities':'Község'});
 const LANGS=[{id:'en',code:'EN',flag:'us'},{id:'el',code:'EL',flag:'gr'},{id:'hu',code:'HU',flag:'hu'},{id:'ro',code:'RO',flag:'ro'},{id:'bg',code:'BG',flag:'bg'},{id:'mk',code:'MK',flag:'mk'},{id:'sq',code:'SQ',flag:'al'}].sort((a,b)=>a.code.localeCompare(b.code)); /* the menu lists them alphabetically by the code on the buttons (BG, EN, RO) */
 const flag=k=>{
   if(k==='gr')return '<svg width="22" height="15" viewBox="0 0 27 18"><rect width="27" height="18" fill="#0d5eaf"/><path stroke="#fff" stroke-width="2" d="M0 3H27M0 7H27M0 11H27M0 15H27"/><rect width="10" height="10" fill="#0d5eaf"/><path stroke="#fff" stroke-width="2" d="M5 0V10M0 5H10"/></svg>';
@@ -211,7 +217,7 @@ async function loadRegistry(){const R=await getJSON('data/registry.json');
 async function loadMeta(c,n){const M=await getJSON(dpath(c,n,'meta.json'));META[c+'_'+n]=M;
   if(!M._t){M._t=1;for(const k of ['eth','rel'])for(const l in M.names[k])if(T[l])T[l][k+'_'+c+'_'+n]=M.names[k][l];for(const l in M.info)if(T[l])T[l]['info_'+c+'_'+n]=M.info[l]}
   return M}
-const JTR={'City of Skopje':{ro:'Orașul Skopje',bg:'Град Скопие',mk:'Град Скопје',sq:'Qyteti i Shkupit',hu:'Szkopje városa'}}; /* region names that are words, not just place names */
+const JTR={'City of Skopje':{ro:'Orașul Skopje',bg:'Град Скопие',mk:'Град Скопје',sq:'Qyteti i Shkupit',el:'Πόλη των Σκοπίων',hu:'Szkopje városa'}}; /* region names that are words, not just place names */
 const nm_=o=>(S.lang==='bg'&&o.nb)||(S.lang==='mk'&&o.nm)||(S.lang==='el'&&o.ng)||o.n,jm_=o=>(S.lang==='bg'&&o.jb)||(S.lang==='mk'&&o.jm)||(S.lang==='el'&&o.jg)||(JTR[o.j]||{})[S.lang]||o.j; /* area / region name in the interface language (nb / jb = Bulgarian, only the Bulgarian census has them) */
 const pn=p=>p._c?t('c_'+(p._cty||S.cty)):tc(nm_(p))+(p.u?' †':''); /* area name; the country-level area is named in the UI language */
 const nq=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
