@@ -8,7 +8,8 @@
     "bg": "Румъния",
     "mk": "Романија",
     "sq": "Rumania",
-    "hu": "Románia"
+    "hu": "Románia",
+    "el": "Ρουμανία"
    },
    "view": {
     "longitude": 25,
@@ -94,7 +95,8 @@
     "bg": "Молдова",
     "mk": "Молдавија",
     "sq": "Moldavia",
-    "hu": "Moldova"
+    "hu": "Moldova",
+    "el": "Μολδαβία"
    },
    "view": {
     "longitude": 28.4,
@@ -140,7 +142,8 @@
     "bg": "България",
     "mk": "Бугарија",
     "sq": "Bullgaria",
-    "hu": "Bulgária"
+    "hu": "Bulgária",
+    "el": "Βουλγαρία"
    },
    "view": {
     "longitude": 25.2,
@@ -207,7 +210,8 @@
     "ro": "Ungaria",
     "mk": "Унгарија",
     "sq": "Hungaria",
-    "hu": "Magyarország"
+    "hu": "Magyarország",
+    "el": "Ουγγαρία"
    },
    "view": {
     "longitude": 19.5,
@@ -315,7 +319,8 @@
     "bg": "Албания",
     "mk": "Албанија",
     "sq": "Shqipëria",
-    "hu": "Albánia"
+    "hu": "Albánia",
+    "el": "Αλβανία"
    },
    "view": {
     "longitude": 20.1,
@@ -423,7 +428,8 @@
     "bg": "Северна Македония",
     "mk": "Северна Македонија",
     "sq": "Maqedonia e Veriut",
-    "hu": "Észak-Macedónia"
+    "hu": "Észak-Macedónia",
+    "el": "Βόρεια Μακεδονία"
    },
    "view": {
     "longitude": 21.7,
@@ -508,7 +514,8 @@
     "en": "Greece",
     "mk": "Грција",
     "sq": "Greqia",
-    "hu": "Görögország"
+    "hu": "Görögország",
+    "el": "Ελλάδα"
    },
    "view": {
     "longitude": 24.3,
@@ -520,21 +527,37 @@
     {
      "id": "2021",
      "label": {
-      "en": "2021 census"
+      "en": "2021 census",
+      "el": "Απογραφή 2021"
      },
      "modes": [
       "pop"
      ],
      "datasets": [
       {
+       "id": "gr-communities",
+       "role": "unit",
+       "file": "communities.json",
+       "label": {
+        "en": "Communities",
+        "el": "Κοινότητες"
+       },
+       "subs": {
+        "en": "Settlements",
+        "el": "Οικισμοί"
+       }
+      },
+      {
        "id": "gr-municipalities",
        "role": "unit",
        "file": "municipalities.json",
        "label": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "el": "Δήμοι"
        },
        "subs": {
-        "en": "Settlements"
+        "en": "Settlements",
+        "el": "Οικισμοί"
        }
       },
       {
@@ -542,10 +565,12 @@
        "role": "unit",
        "file": "regional-units.json",
        "label": {
-        "en": "Regional units"
+        "en": "Regional units",
+        "el": "Περιφερειακές ενότητες"
        },
        "subs": {
-        "en": "Municipalities"
+        "en": "Municipalities",
+        "el": "Δήμοι"
        }
       },
       {
@@ -553,10 +578,12 @@
        "role": "region",
        "file": "peripheries.json",
        "label": {
-        "en": "Regions"
+        "en": "Regions",
+        "el": "Περιφέρειες"
        },
        "subs": {
-        "en": "Regional units"
+        "en": "Regional units",
+        "el": "Περιφερειακές ενότητες"
        }
       },
       {
@@ -564,10 +591,12 @@
        "role": "country",
        "file": "country.json",
        "label": {
-        "en": "Country"
+        "en": "Country",
+        "el": "Χώρα"
        },
        "subs": {
-        "en": "Regions"
+        "en": "Regions",
+        "el": "Περιφέρειες"
        }
       }
      ]

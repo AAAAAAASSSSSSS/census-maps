@@ -1,10 +1,12 @@
 {
  "names": {
   "eth": {
-   "en": []
+   "en": [],
+   "el": []
   },
   "rel": {
-   "en": []
+   "en": [],
+   "el": []
   }
  },
  "colors": {
@@ -21,9 +23,22 @@
  },
  "withheld": false,
  "info": {
-  "en": "These maps were created using data from the 2021 census of Greece, available from <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">the Hellenic Statistical Authority (ELSTAT) (statistics.gr)</a>.<br>The Greek census does not ask about ethnicity or religion, so only the population is available."
+  "en": "These maps were created using data from the 2021 census of Greece, available from <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">the Hellenic Statistical Authority (ELSTAT) (statistics.gr)</a>.<br>The Greek census does not ask about ethnicity or religion, so only the population is available.",
+  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της Απογραφής 2021 της Ελλάδας, που διατίθενται από <a href=\"https://www.statistics.gr/\" target=\"_blank\" rel=\"noopener noreferrer\">την Ελληνική Στατιστική Αρχή (ΕΛΣΤΑΤ) (statistics.gr)</a>.<br>Η ελληνική απογραφή δεν περιλαμβάνει ερωτήσεις για την εθνοτική καταγωγή ή το θρήσκευμα, επομένως διατίθεται μόνο ο πληθυσμός."
  },
  "ethNote": {
   "en": ""
+ },
+ "short": {
+  "nofig": {
+   "en": "No figure in the census table †",
+   "el": "Χωρίς στοιχείο στον πίνακα της απογραφής †"
+  }
+ },
+ "unofficial": {
+  "nofig": {
+   "en": "The ELSTAT table has no row for this community, so it is shown with 0 residents.",
+   "el": "Ο πίνακας της ΕΛΣΤΑΤ δεν έχει γραμμή για αυτή την κοινότητα, γι’ αυτό εμφανίζεται με 0 κατοίκους."
+  }
  }
 }
