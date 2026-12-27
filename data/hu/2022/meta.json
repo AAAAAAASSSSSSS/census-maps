@@ -108,6 +108,24 @@
     "Szlovén",
     "Egyéb nemzetiség",
     "Nem válaszolt"
+   ],
+   "el": [
+    "Ούγγροι",
+    "Ρομά",
+    "Γερμανοί",
+    "Σλοβάκοι",
+    "Κροάτες",
+    "Ουκρανοί",
+    "Ρουμάνοι",
+    "Σέρβοι",
+    "Πολωνοί",
+    "Ρουθήνοι",
+    "Έλληνες",
+    "Βούλγαροι",
+    "Αρμένιοι",
+    "Σλοβένοι",
+    "Άλλη εθνότητα",
+    "Χωρίς απάντηση"
    ]
   },
   "rel": {
@@ -188,6 +206,19 @@
     "Egyéb vallási közösség vagy felekezet",
     "Nem tartozik vallási közösséghez, felekezethez",
     "Nem válaszolt"
+   ],
+   "el": [
+    "Ρωμαιοκαθολικοί",
+    "Ελληνοκαθολικοί",
+    "Καθολικοί (άλλοι ή απροσδιόριστοι)",
+    "Μεταρρυθμισμένοι",
+    "Ευαγγελικοί (Λουθηρανοί)",
+    "Ορθόδοξοι Χριστιανοί",
+    "Άλλο χριστιανικό δόγμα",
+    "Εβραίοι",
+    "Άλλη θρησκευτική κοινότητα ή δόγμα",
+    "Δεν ανήκουν σε θρησκευτική κοινότητα ή δόγμα",
+    "Χωρίς απάντηση"
    ]
   }
  },
@@ -232,7 +263,8 @@
   "ro": "Aceste hărți au fost create folosind datele recensământului din Ungaria din 2022, disponibile în <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">baza de date a recensământului din 2022 a Oficiului Central de Statistică din Ungaria (nepszamlalas2022.ksh.hu)</a>.<br>Oamenii au putut declara mai multe identități etnice, așa că suma grupurilor etnice depășește populația. Mulți rezidenți nu au răspuns la întrebările despre etnie și religie: aceștia apar la „Fără răspuns”, sunt incluși în procente și nu sunt luați în calcul la stabilirea majorității.<br>„Catolică (alta sau neprecizată)” înseamnă toți catolicii minus romano-catolicii și greco-catolicii.<br>Cifrele pentru fiecare localitate sunt afișate în instrumentul „Selectează zona” (nu și pentru districtele Budapestei). Un * marchează o valoare reținută pentru protecția datelor.",
   "mk": "Овие карти се изработени со податоци од унгарскиот попис од 2022 година, достапни во <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">пописната база на Централниот завод за статистика на Унгарија (nepszamlalas2022.ksh.hu)</a>.<br>Лицата можеле да изјават повеќе од една етничка припадност, па збирот на етничките групи е поголем од населението. Многу жители не одговориле на прашањата за етничка припадност и вероисповед: тие се прикажани како „Без одговор“, вклучени се во уделите и не се бројат при определување на мнозинството.<br>„Католичка (друга или неодредена)“ се сите католици без римокатолиците и гркокатолиците.<br>Податоците за поединечните населени места се прикажани во алатката „Избери подрачје“ (не за окрузите на Будимпешта). Знакот * означува вредност изоставена заради заштита на податоците.",
   "sq": "Këto harta janë krijuar me të dhëna nga regjistrimi hungarez i vitit 2022, të disponueshme në <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">bazën e të dhënave të regjistrimit të Zyrës Qendrore të Statistikave të Hungarisë (nepszamlalas2022.ksh.hu)</a>.<br>Njerëzit mund të deklaronin më shumë se një identitet etnik, prandaj shuma e grupeve etnike e kalon popullsinë. Shumë banorë nuk iu përgjigjën pyetjeve për përkatësinë etnike dhe fenë: ata shfaqen si “Pa përgjigje”, përfshihen në pjesët dhe nuk llogariten kur përcaktohet shumica.<br>“Katolike (tjetër ose e papërcaktuar)” janë të gjithë katolikët pa romako-katolikët dhe greko-katolikët.<br>Shifrat për vendbanimet e veçanta shfaqen me mjetin “Zgjidh zonën” (jo për rrethet e Budapestit). Shenja * tregon një vlerë të papublikuar për mbrojtjen e të dhënave.",
-  "hu": "A térképek a 2022-es magyarországi népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">a Központi Statisztikai Hivatal 2022. évi népszámlálási adatbázisában (nepszamlalas2022.ksh.hu)</a>.<br>Több nemzetiséghez tartozás is megjelölhető volt, ezért a nemzetiségi csoportok összege meghaladja a népességszámot. Sokan nem válaszoltak a nemzetiségi és vallási kérdésekre: ők „Nem válaszolt” néven szerepelnek, beleszámítanak az arányokba, de a többség meghatározásakor nem.<br>A „Katolikus (egyéb vagy nem meghatározott)” az összes katolikus a római és görögkatolikusok nélkül.<br>Az egyes települések adatai a „Terület kiválasztása” eszközben láthatók (a budapesti kerületeknél nem). A * adatvédelmi okból nem közölt értéket jelöl."
+  "hu": "A térképek a 2022-es magyarországi népszámlálás adataiból készültek, amelyek elérhetők <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">a Központi Statisztikai Hivatal 2022. évi népszámlálási adatbázisában (nepszamlalas2022.ksh.hu)</a>.<br>Több nemzetiséghez tartozás is megjelölhető volt, ezért a nemzetiségi csoportok összege meghaladja a népességszámot. Sokan nem válaszoltak a nemzetiségi és vallási kérdésekre: ők „Nem válaszolt” néven szerepelnek, beleszámítanak az arányokba, de a többség meghatározásakor nem.<br>A „Katolikus (egyéb vagy nem meghatározott)” az összes katolikus a római és görögkatolikusok nélkül.<br>Az egyes települések adatai a „Terület kiválasztása” eszközben láthatók (a budapesti kerületeknél nem). A * adatvédelmi okból nem közölt értéket jelöl.",
+  "el": "Οι χάρτες δημιουργήθηκαν με δεδομένα της απογραφής 2022 της Ουγγαρίας, που διατίθενται στη <a href=\"https://nepszamlalas2022.ksh.hu/\" target=\"_blank\" rel=\"noopener noreferrer\">βάση δεδομένων της απογραφής 2022 της Κεντρικής Στατιστικής Υπηρεσίας της Ουγγαρίας (nepszamlalas2022.ksh.hu)</a>.<br>Μπορούσε κανείς να δηλώσει περισσότερες από μία εθνοτικές ταυτότητες, γι’ αυτό το άθροισμα των ομάδων ξεπερνά τον πληθυσμό. Πολλοί κάτοικοι δεν απάντησαν στις ερωτήσεις για την εθνότητα και τη θρησκεία: εμφανίζονται ως «Χωρίς απάντηση», περιλαμβάνονται στα ποσοστά και δεν υπολογίζονται κατά την επιλογή της πλειοψηφίας.<br>Οι «Καθολικοί (άλλοι ή απροσδιόριστοι)» είναι όλοι οι καθολικοί πλην των Ρωμαιοκαθολικών και των Ελληνοκαθολικών.<br>Τα στοιχεία των επιμέρους οικισμών εμφανίζονται στο εργαλείο «Επιλογή περιοχής» (όχι για τα διαμερίσματα της Βουδαπέστης). Ο αστερίσκος * δηλώνει τιμή που δεν δημοσιεύεται για προστασία δεδομένων."
  },
  "ethNote": {
   "en": "People could declare more than one ethnic identity, so the ethnic groups add up to more than the population. A * marks a value withheld for data protection.",
@@ -240,6 +272,7 @@
   "ro": "Oamenii au putut declara mai multe identități etnice, așa că suma grupurilor etnice depășește populația. Un * marchează o valoare reținută pentru protecția datelor.",
   "mk": "Лицата можеле да изјават повеќе од една етничка припадност, па збирот на етничките групи е поголем од населението. Знакот * означува вредност изоставена заради заштита на податоците.",
   "sq": "Njerëzit mund të deklaronin më shumë se një identitet etnik, prandaj shuma e grupeve etnike e kalon popullsinë. Shenja * tregon një vlerë të papublikuar për mbrojtjen e të dhënave.",
-  "hu": "Több nemzetiséghez tartozás is megjelölhető volt, ezért a nemzetiségi csoportok összege meghaladja a népességszámot. A * adatvédelmi okból nem közölt értéket jelöl."
+  "hu": "Több nemzetiséghez tartozás is megjelölhető volt, ezért a nemzetiségi csoportok összege meghaladja a népességszámot. A * adatvédelmi okból nem közölt értéket jelöl.",
+  "el": "Μπορούσε κανείς να δηλώσει περισσότερες από μία εθνοτικές ταυτότητες, γι’ αυτό το άθροισμα των ομάδων ξεπερνά τον πληθυσμό. Ο αστερίσκος * δηλώνει τιμή που δεν δημοσιεύεται για προστασία δεδομένων."
  }
 }
