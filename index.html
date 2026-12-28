@@ -41,7 +41,7 @@ hr{border:0;border-top:1px solid var(--bd);margin:8px 0}
 .ddm button{display:flex;justify-content:space-between;width:100%;border:0;text-align:left;padding:7px 9px}.ddm button:hover{background:#8882}.ddm button.on{background:var(--fg);color:var(--bg)}
 #sel{right:12px;top:calc(134px + env(safe-area-inset-top,0px));width:min(320px,calc(100% - 24px));max-height:calc(100% - 214px);overflow:auto;padding:10px 12px;box-sizing:border-box;display:none}
 #sel .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#sel .sh button{border:0;padding:2px 6px;color:var(--mut)}
-#sel td:first-child{white-space:normal}#sel tr.cur td{font-weight:700;background:#00c8ff33}#sel tr.ch td:first-child{padding-left:20px}#sel .sub{margin:12px 0 4px}.unn{margin-top:8px;font-size:11px;line-height:1.35}.rn{margin:8px 0;padding:7px 9px;border-left:3px solid #d4a017;background:#d4a01722;border-radius:4px;font-size:12px;line-height:1.4}
+#sel td:first-child{white-space:normal}#sel tr.cur td{font-weight:700;background:#00c8ff33}#sel tr.ch td:first-child{padding-left:20px}#sel tr.par td{font-weight:600}#sel .sub{margin:12px 0 4px}.unn{margin-top:8px;font-size:11px;line-height:1.35}.rn{margin:8px 0;padding:7px 9px;border-left:3px solid #d4a017;background:#d4a01722;border-radius:4px;font-size:12px;line-height:1.4}
 #warn{display:none;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 40px));padding:28px 30px;box-sizing:border-box;text-align:center;z-index:5;border:2px solid #d4a017}#warn::before{content:'⚠';display:block;font-size:46px;line-height:1;margin-bottom:10px;color:#d4a017}#warn h2{margin:0 0 12px;font-size:24px;line-height:1.25}#warn p{margin:0 0 14px;font-size:15px;line-height:1.5}#warn .en{font-size:13px;color:var(--mut)}#sel td.l{white-space:normal}#sel tr.gap td{padding:2px;border-bottom:1px solid var(--bd)}#sel tr.tot td{font-weight:700;border-top:1px solid var(--bd)}
 #mbox{left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 16px;width:min(340px,calc(100% - 40px));z-index:7;display:none;box-sizing:border-box}#mbox .sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#mbox .sh button{border:0;padding:2px 6px;color:var(--mut)}
 .ck{display:flex;align-items:center;gap:9px;padding:6px 4px;cursor:pointer;font-size:14px}.ck input{width:auto;margin:0;cursor:pointer;accent-color:var(--fg)}.mc{margin-bottom:6px}.mc b{margin-right:4px}.mc .g.h{margin-bottom:4px}
@@ -171,8 +171,8 @@ T.el={title:'Χάρτες απογραφών',rights:'© 2026 AAAAAAASSSSSSS, μ
   shn_pct:'Οι ζώνες είναι σταθερά ποσοστά του τοπικού πληθυσμού.',shn_cnt:'Οι ζώνες είναι σταθερά ποσοστά της χρωματικής κλίμακας· η υψηλότερη τιμή του χάρτη είναι 100%.',
   lbl_sc:'Κλίμακα:',tf_sqrt:'Το χρώμα αυξάνεται με την τετραγωνική ρίζα της τιμής, ώστε οι μικρότεροι τόποι να παραμένουν ορατοί.',tf_lin:'Το χρώμα είναι ευθέως ανάλογο με την τιμή.',
   q_sw:'Εναλλαγή μεταξύ βασικών και λεπτομερών χαρτών',q_th:'Εναλλαγή μεταξύ φωτεινού και σκοτεινού θέματος',mode_b:'Βασικός',mode_d:'Λεπτομερής'};
-Object.assign(T.el,{'col_county_ro-communes':'Κομητεία',col_county_mk:'Δήμος','col_county_al-units':'Δήμος','col_county_al-municipalities':'Κομητεία','col_county_hu-settlements':'Επαρχία','col_county_hu-districts':'Κομητεία'});
-Object.assign(T.ro,{'col_county_gr-municipalities':'Unitate regională','col_county_gr-communities':'Municipalitate','col_county_gr-regional-units':'Regiune'});
+Object.assign(T.el,{col_county_bg:'Περιφέρεια','col_county_ro-communes':'Κομητεία',col_county_mk:'Δήμος','col_county_al-units':'Δήμος','col_county_al-municipalities':'Κομητεία','col_county_hu-settlements':'Επαρχία','col_county_hu-districts':'Κομητεία'});
+Object.assign(T.ro,{col_county_bg:'Regiune','col_county_gr-municipalities':'Unitate regională','col_county_gr-communities':'Municipalitate','col_county_gr-regional-units':'Regiune'});
 Object.assign(T.bg,{'col_county_gr-municipalities':'Регионална единица','col_county_gr-communities':'Община','col_county_gr-regional-units':'Регион'});
 Object.assign(T.mk,{'col_county_gr-communities':'Општина'});
 Object.assign(T.sq,{'col_county_gr-communities':'Bashkia'});
@@ -213,7 +213,7 @@ document.addEventListener('webglcontextlost',()=>{if(!isLite()&&!document.hidden
 async function loadRegistry(){const R=await getJSON('data/registry.json');
   for(const c of R.countries){COUNTRIES.push(c.id);VIEW[c.id]=c.view;HT[c.id]=c.height||150000;for(const l in c.name)if(T[l])T[l]['c_'+c.id]=c.name[l];
     for(const n of c.censuses){CENSUSES.push({id:n.id,country:c.id,modes:n.modes});for(const l in n.label)if(T[l])T[l]['cen_'+c.id+'_'+n.id]=n.label[l];
-      for(const d of n.datasets){DS.push({id:d.id,country:c.id,census:n.id,role:d.role,file:d.file,data:null,borders:null});for(const l in d.label)if(T[l])T[l]['ds_'+d.id]=d.label[l];for(const l in d.subs||{})if(T[l])T[l]['subs_'+d.id]=d.subs[l]}}}}
+      for(const d of n.datasets){DS.push({id:d.id,country:c.id,census:n.id,role:d.role,file:d.file,find:d.find,data:null,borders:null});for(const l in d.label)if(T[l])T[l]['ds_'+d.id]=d.label[l];for(const l in d.subs||{})if(T[l])T[l]['subs_'+d.id]=d.subs[l]}}}}
 async function loadMeta(c,n){const M=await getJSON(dpath(c,n,'meta.json'));META[c+'_'+n]=M;
   if(!M._t){M._t=1;for(const k of ['eth','rel'])for(const l in M.names[k])if(T[l])T[l][k+'_'+c+'_'+n]=M.names[k][l];for(const l in M.info)if(T[l])T[l]['info_'+c+'_'+n]=M.info[l]}
   return M}
@@ -236,7 +236,9 @@ function prep(d,M){const F=d.data.features;d.tot=0;d.hasS=false;d.hasU=false;d.u
   const walk=a=>a.forEach(u=>{derive(u,M);if(u.c)walk(u.c)});
   for(const [i,f] of F.entries()){const p=f.properties;p._i=i;d.tot+=p.p;if(d.role==='country')p._c=1;
     derive(p,M);for(const D of Object.values(DOM))if(p[D.e])p[D.e].forEach((v,i)=>{if(v!=null)d.rec[D.id].add(i)});if(p.u){d.hasU=true;d.uids.add(p.u)}if(p.b){d.hasS=true;walk(p.b)}
-    p._q=nq(p.n+' '+(p.nb||'')+' '+(p.j||'')+' '+(p.jb||'')+' '+(p.nm||'')+' '+(p.jm||'')+' '+(p.ng||'')+' '+(p.jg||'')+(p._c||p._cty?' '+LANGS.map(l=>T[l.id]['c_'+(p._cty||d.country)]||'').join(' '):''))}}
+    p._q=nq(p.n+' '+(p.nb||'')+' '+(p.j||'')+' '+(p.jb||'')+' '+(p.nm||'')+' '+(p.jm||'')+' '+(p.ng||'')+' '+(p.jg||'')+(p._c||p._cty?' '+LANGS.map(l=>T[l.id]['c_'+(p._cty||d.country)]||'').join(' '):''));
+    /* datasets with "find": the search box also matches the villages / settlements inside an area ("|" keeps a match within one name) */
+    if(p.b&&(DS.find(x=>x.id===(p._sid||d.id))||{}).find)p._q+=p.b.map(u=>'|'+nq(u.n+' '+(u.ng||''))).join('')}}
 function applyMeta(M){for(const D of Object.values(DOM)){D.base=rgb(M.colors[D.id]);D.oth=M.other[D.id];D.na=[].concat(M.unavailable[D.id])}}
 async function fetchDs(d){const url=dpath(d.country,d.census,d.file),lu=url.replace(/\.json$/,'.lite.json');
   const topo=isLite()?await getJSON(lu).catch(()=>getJSON(url)):await getJSON(url),o=topo.objects.u;delete cache[url];delete cache[lu]; /* the parsed file is not kept: it would double the memory */
@@ -255,7 +257,7 @@ async function load(){const d=ds();if(!d)return;applyMeta(await loadDs(d))}
 const MODES=['pop','eth','grp','rel','rgr'],VD={eth:'eth',grp:'eth',rel:'rel',rgr:'rel'};
 /* modes offered: a census can list the modes it supports (registry "modes"), e.g. Greece has no ethnicity or religion question; with several countries, a mode is offered if any of them supports it */
 const okModes=()=>{const cs=(S.cty==='_m'?MS.sel.map(c=>CENSUSES.find(x=>x.country===c&&x.id===MS.cen[c])):[CENSUSES.find(x=>x.country===S.cty&&x.id===S.cen)]).filter(Boolean),m=MODES.filter(k=>!cs.length||cs.some(x=>!x.modes||x.modes.includes(k)));return m.length?m:['pop']};
-const fmt=n=>n.toLocaleString('en-GB'),tc=s=>s===s.toUpperCase()&&s!==s.toLowerCase()?s.toLowerCase().replace(/(^|[\s-])\S/g,m=>m.toUpperCase()):s /* only ALL-CAPS names (Romania) are re-cased; other names keep their own capitals */;
+const fmt=n=>n.toLocaleString('en-GB'),tc=s=>s===s.toUpperCase()&&s!==s.toLowerCase()?s.toLowerCase().replace(/(^|[\s\-.])\S/g,m=>m.toUpperCase()).replace(/([\s-])(De|Din|În|La|Cu|Lui|Sub|Pe|Și|Cel)(?=[\s-])/g,m=>m.toLowerCase()):s /* only ALL-CAPS names (Romania) are re-cased; other names keep their own capitals */;
 const H={sqrt:(v,m)=>Math.sqrt(v/m),lin:(v,m)=>v/m};
 const RAMP=[[253,233,168],[246,160,90],[212,70,47],[122,16,80],[42,10,74]];
 const ramp=t=>{t=Math.min(1,Math.max(0,t))*4;const i=Math.min(3,Math.floor(t)),u=t-i;return RAMP[i].map((v,k)=>Math.round(v+(RAMP[i+1][k]-v)*u))};
@@ -392,10 +394,11 @@ function subTable(p,D,pop){if(!p.b||(!pop&&!p.b.some(u=>u[D.e])))return ''; /* n
   const g=isG(),n1=u=>u[D.e]?Math.max(0,u[D.e][gi()]||0):0,key=u=>g?n1(u):u.p,srt=a=>a.slice().sort((x,y)=>key(y)-key(x)||y.p-x.p||nm_(x).localeCompare(nm_(y),S.lang==='bg'||S.lang==='el'?S.lang:'ro')), /* by the mapped group's count (or population), name breaks ties */
    nmz=u=>tc(nm_(u))+(u.y?' ('+t(u.y==='t'?'k_town':'k_sector')+')':'')+(u.u?' †':''),
    hd=[['col_name'],[pop?'col_pop':g?'col_people':D.cg,pop||g],['col_share',1]],
-   cell=u=>pop?[[(u.a?'~':'')+fmt(u.p),1],[(u.a?'~':'')+(100*u.p/p.p).toFixed(2)+'%',1]]:!u[D.e]||(g&&u[D.e][gi()]==null)?[['–',g?1:0],['–',1]]:g?[[u[D.e][gi()]<0?'*':fmt(u[D.e][gi()]),1],[(100*n1(u)/u.p).toFixed(2)+'%',1]]:[[gname(u,D),0],[u[D.s]+'%',1]],
-   row=(u,ch)=>`<tr${ch?' class="ch"':''}><td>${nmz(u)}</td>${cell(u).map(([c,r])=>`<td class="${r?'r':'l'}">${c}</td>`).join('')}</tr>`+(u.c?srt(u.c.filter(c=>pop||c[D.e])).map(c=>row(c,1)).join(''):''); /* in the other modes only rows that have figures */
+   cell=u=>pop?u.p<0?[['*',1],['–',1]]:[[(u.a?'~':'')+fmt(u.p),1],[(u.a?'~':'')+(p.p?(100*u.p/p.p).toFixed(2):'0.00')+'%',1]]:!u[D.e]||(g&&u[D.e][gi()]==null)?[['–',g?1:0],['–',1]]:g?[[u[D.e][gi()]<0?'*':fmt(u[D.e][gi()]),1],[(100*n1(u)/u.p).toFixed(2)+'%',1]]:[[gname(u,D),0],[u[D.s]+'%',1]],
+   grp=pop&&p.b.every(u=>u.c), /* two levels below (Greek municipality: communities, then their settlements) */
+    row=(u,ch)=>`<tr${ch?' class="ch"':grp?' class="par"':''}><td>${nmz(u)}</td>${cell(u).map(([c,r])=>`<td class="${r?'r':'l'}">${c}</td>`).join('')}</tr>`+(u.c?srt(u.c.filter(c=>pop||c[D.e])).map(c=>row(c,1)).join(''):''); /* in the other modes only rows that have figures */
   return `<div class="sub"><b>${p.u?t('sel_parts'):lbl('subs_'+(p._sid||ds().id),t('sel_subs'))}</b> <span class="mut">(${fmt(p.b.length)})</span></div><table><thead><tr>${hd.map(([k,r])=>`<th class="${r?'r':''}">${t(k)}</th>`).join('')}</tr></thead><tbody>${srt(p.b).map(u=>row(u)).join('')}`+
-   (pop?`<tr class="tot"><td>${t('sel_total')}</td><td class="r">${fmt(p.p)}</td><td class="r">100%</td></tr>`:'')+'</tbody></table>'}
+   (pop?`<tr class="tot"><td>${t('sel_total')}</td><td class="r">${fmt(p.p)}</td><td class="r">100%</td></tr>`:'')+'</tbody></table>'+(pop&&p.b.some(u=>u.p<0)?`<div class="mut">${t('sel_note')}</div>`:'')}
 /* Area details card: full breakdown of one area (all modes except population, which only has a card where the data has a town/village breakdown). The highlighted row is the mapped group / the majority */
 function drawSel(){const el=$('sel'),on=hasSel()&&S.selOn;el.style.display=on?'block':'none';if(!on)return;
   const pop=S.view==='pop',D=dm(),p=S.sel&&S.sel.properties;

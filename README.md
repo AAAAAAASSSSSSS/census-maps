@@ -27,12 +27,12 @@ tools/
   rebuild-shapes.py        puts the full-detail geoBoundaries shapes into every data file; builds Hungary's Municipalities map
   match-hu-settlements.py  how the 3,154 Hungarian settlements were matched to ADM3 shapes (result: hu-settlements.json)
   build-md-2024.py         Moldova: census tables + shapes -> GeoJSON for pack.js
+  build-ro-villages.py     Romania: INS village populations -> the breakdown of every commune, with the spelling fixes of the table
   build-bg-2021.py         Bulgaria: NSI tables + shapes -> GeoJSON for pack.js (also checks the romanisation of the names)
   build-al-2023.py         Albania: INSTAT tables + shapes -> GeoJSON for pack.js (shapes are matched to the 373 admin units here)
-  build-gr-2021.py         Greece: ELSTAT table + municipality shapes
-  build-gr-communities-2021.py  Greece: communities level + Greek names (run after build-gr-2021.py)
+  build-gr-communities-2021.py  Greece: communities level + Greek names (run first; the source of every Greek border)
+  build-gr-2021.py         Greece: municipalities and all higher levels, joined from the communities (run second)
   build-lite.py          makes the light version of every data file
-  fix_athos.py           puts the detailed Mount Athos (athos.geojson) into the Greece files and cuts Aristotelis to it
   build-mk-2021.py         North Macedonia: MakStat tables + settlement polygons -> GeoJSON for pack.js
 ```
 
@@ -50,12 +50,18 @@ Every dataset file is TopoJSON with one object named `u`. Each area has only the
 | `p` | total resident population |
 | `e` | array of ethnicity counts, same order as `names.eth` in `meta.json` |
 | `r` | array of religion counts, same order as `names.rel` |
+| `b` | (optional) breakdown listed in the "Select area" card: `n`, `p`, `e`, `r` per entry (`ng` Greek name), with a further level in `c` |
 
 `-1` means the statistics office withheld the value (`*`). Majority, share and "mixed" are calculated in the browser.
 
 `meta.json` has `names` (`eth`/`rel`, one list per language), `colors` (hex per category index), `other` and `unavailable` (index of "Other" and of "Not given", excluded when choosing the majority; `unavailable` may be a list when a census has several such categories, as in Bulgaria) and `info` (source text per language, shown in the information box). `unofficial` holds the footnote of every flagged area (an area with `u`), `short` the tooltip label of that flag (default "Unofficial data †"), `relNote` a religion-only note. The last row of the information box (the contact e-mail) is the same for every census and comes from `index.html` (`contact`).
 
-In `registry.json` a dataset may have `subs`, the title of its breakdown table in the "Select area" card (default "Towns and villages").
+In `registry.json` a dataset may have `subs`, the title of its breakdown table in the "Select area" card (default "Towns and villages"), and `find: true`, which makes the list's search box also match the names in the breakdown (the area that contains them is shown).
+
+## Places without their own shape
+These are not drawn on the map; they are listed in the card of the area they belong to, with their population.
+- **Romania:** villages and localities of every commune, town and municipality (INS table 1.22, 1 December 2021). Searchable in *Communes*.
+- **Greece:** settlements of every community (searchable in *Communities*); a municipality lists its communities, each with its settlements. ELSTAT's figures can differ by a few people between these levels.
 
 A census is only shown in a language that has its category names and info text in `meta.json` (otherwise a notice offers another country); `nb`/`jb` names fall back to `n`/`j`.
 

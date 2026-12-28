@@ -12,7 +12,6 @@ Greece has no ethnicity or religion question, so every area has population only 
 import sys, os, re, json, collections
 import numpy as np, openpyxl
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from elot import elot
 from topo_lite import union, topology, shoelace
 
 xlsx = sys.argv[1] if len(sys.argv) > 1 else 'raw/A1602_SAM03_TB_DC_00_2021_C01_F_GR.xlsx'
@@ -41,11 +40,6 @@ NAMES = json.load(open(os.path.join(HERE, 'gr_names.json'), encoding='utf-8'))
 muni = [(c, NAMES[c], p) for c, n, p in lvl[5]]
 assert len({n for c, n, p in muni}) == len(muni)
 
-# settlements (level 8) -> by municipality (first 7 digits of the code)
-ART = re.compile(r',\s*(ο|η|το|οι|τα|αι)(?=\s|\)|$)')                   # "Κομοτηνή,η" = the article of the name, also inside "Α,η - Β,ο" and "Α,το (Β,η)"
-clean = lambda s: re.sub(r'\s+', ' ', ART.sub('', s)).strip()
-setl = collections.defaultdict(list)
-for c, n, p in lvl[8]: setl[c[:7]].append({'n': elot(clean(n)), 'ng': clean(n), 'p': p, 'e': None, 'r': None})
 srt = lambda L: sorted(L, key=lambda x: x['n'])
 row = lambda n, ng, p: {'n': n, 'ng': ng, 'p': p, 'e': None, 'r': None}
 
@@ -60,6 +54,9 @@ def ring(refs):
         out += a.tolist() if not out else a[1:].tolist()
     return out
 G = T['objects']['u']['geometries']
+comm = collections.defaultdict(list)          # municipality -> its communities, each with its settlements ("c")
+for g in G:
+    q = g['properties']; comm[q['j']].append(dict(row(q['n'], q['ng'], q['p']), c=q.get('b', [])))
 geo = [[[ring(r) for r in p] for p in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']])] for g in G]
 flat = np.array([v for F in geo for p in F for r in p for v in r])
 uniq, inv = np.unique(flat, axis=0, return_inverse=True); inv = inv.reshape(-1)
@@ -90,7 +87,7 @@ def drop_islets(parts, min_deg2=1e-5):                                    # regi
 
 mprops, mgeo, byru, byper = [], [], collections.defaultdict(list), collections.defaultdict(list)
 for c, n, p in muni:
-    mprops.append({'n': n, 'ng': mun_g[n], 'j': RU[c[:5]], 'jg': RU_G[c[:5]], 'p': p, 'e': None, 'r': None, 'b': srt(setl[c])})
+    mprops.append({'n': n, 'ng': mun_g[n], 'j': RU[c[:5]], 'jg': RU_G[c[:5]], 'p': p, 'e': None, 'r': None, 'b': srt(comm[n])})
     mgeo.append(join(shapes[n])); byru[c[:5]] += shapes[n]; byper[c[:3]] += shapes[n]
 rprops, rgeo = [], []
 for c, _, p in lvl[4]:
