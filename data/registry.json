@@ -41,7 +41,17 @@
         "sq": "Komunat",
         "hu": "Községek",
         "el": "Κοινότητες"
-       }
+       },
+       "subs": {
+        "en": "Villages and localities",
+        "el": "Οικισμοί",
+        "ro": "Sate și localități",
+        "bg": "Села и населени места",
+        "mk": "Села и населени места",
+        "sq": "Fshatra dhe vendbanime",
+        "hu": "Falvak és települések"
+       },
+       "find": true
       },
       {
        "id": "ro-counties",
@@ -590,7 +600,8 @@
         "mk": "Населени места",
         "sq": "Vendbanimet",
         "hu": "Települések"
-       }
+       },
+       "find": true
       },
       {
        "id": "gr-municipalities",
@@ -606,13 +617,13 @@
         "hu": "Községek"
        },
        "subs": {
-        "en": "Settlements",
-        "el": "Οικισμοί",
-        "ro": "Localități",
-        "bg": "Населени места",
-        "mk": "Населени места",
-        "sq": "Vendbanimet",
-        "hu": "Települések"
+        "en": "Communities",
+        "el": "Κοινότητες",
+        "ro": "Comunități",
+        "bg": "Общности",
+        "mk": "Заедници",
+        "sq": "Komunitetet",
+        "hu": "Közösségek"
        }
       },
       {
